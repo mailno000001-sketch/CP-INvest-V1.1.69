@@ -1,0 +1,28 @@
+{
+  "identifier": "default",
+  "platforms": ["windows", "linux", "macOS"],
+  "description": "Desktop capability for the main window. The UI is the Next.js app served by the local app-server sidecar on 127.0.0.1. The shell:allow-execute grant is scoped to the app-server sidecar binary only (covering the Rust side's spawn), and shell:allow-open (added by the owner's 2026-12-03 link fix) lets the webview hand external/target=_blank links to the user's DEFAULT BROWSER through the Rust side's ShellExecute — the same fix keeps /api/open-external as the fallback opener. The alert bell uses the web Notification API (notification:default routes it to native Windows toasts) and the updater permission enables JS-side check() calls if the UI ever wants them.",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    {
+      "identifier": "shell:allow-execute",
+      "allow": [
+        {
+          "name": "binaries/app-server",
+          "sidecar": true
+        }
+      ]
+    },
+    {
+      "identifier": "shell:allow-open",
+      "allow": [
+        {
+          "open": "^https?://"
+        }
+      ]
+    },
+    "notification:default",
+    "updater:default"
+  ]
+}

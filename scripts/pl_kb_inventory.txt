@@ -1,0 +1,241 @@
+=== PETER LYNCH NEW KB INVENTORY ===
+
+## golden_rules (25)
+GR-01: Investing is fun, exciting, and dangerous if you don't do any work.
+GR-02: Your investor's edge is not something you get from Wall Street experts. It's something you already have. You can outperform the experts if you invest in companies or industries you already understand.
+GR-03: The stock market is now dominated by a herd of professional investors. Contrary to popular belief, this makes it easier for the amateur, who can beat the market by ignoring the herd.
+GR-04: Behind every stock is a company. Find out what it's doing.
+GR-05: Often there is no correlation between the success of a company's operations and the success of its stock over a few months or even a few years. In the long term there is a 100 percent correlation between the success of t
+GR-06: You have to know what you own, and why you own it. 'This baby is a cinch to go up!' doesn't count.
+GR-07: Long shots almost always miss the mark.
+GR-08: Owning stocks is like having children - don't get involved with more than you can handle. The part-time stockpicker has time to follow 8-12 companies and buy and sell as conditions warrant. There don't have to be more th
+GR-09: If you can't find any companies that you think are attractive, put your money in the bank until you discover some.
+GR-10: Never invest in a company without understanding its finances. The biggest losses in stocks come from companies with poor balance sheets. Always look at the balance sheet to see if a company is solvent before you risk you
+GR-11: Avoid hot stocks in hot industries. Great companies in cold, nongrowth industries are consistent big winners.
+GR-12: With small companies, you're better off to wait until they turn a profit before you invest.
+GR-13: If you're thinking about investing in a troubled industry, buy the companies with staying power, and wait for the industry to show signs of revival. Buggy whips and radio tubes were troubled industries that never came ba
+GR-14: If you invest $1,000 in a stock, all you can lose is $1,000, but you stand to gain $10,000 or even $50,000 over time if you're patient. The average person can concentrate on a few good companies, while the fund manager i
+GR-15: In every industry and every region of the country, the observant amateur can find great growth companies long before the professionals have discovered them.
+GR-16: A stock-market decline is as routine as a January blizzard in Colorado. If you're prepared, it can't hurt you. A decline is a great opportunity to pick up the bargains left behind by investors who are fleeing the storm i
+GR-17: Everyone has the brainpower to make money in stocks. Not everyone has the stomach. If you are susceptible to selling everything in a panic, you ought to avoid stocks and stock mutual funds altogether.
+GR-18: There is always something to worry about. Avoid weekend thinking and ignore the latest dire predictions of the newscasters. Sell a stock because the company's fundamentals deteriorate, not because the sky is falling.
+GR-19: Nobody can predict interest rates, the future direction of the economy, or the stock market. Dismiss all such forecasts and concentrate on what's actually happening to the companies in which you've invested.
+GR-20: If you study 10 companies, you'll find 1 for which the story is better than expected. If you study 50, you'll find 5. There are always pleasant surprises to be found in the stock market - companies whose achievements are
+GR-21: If you don't study any companies, you have the same success buying stocks as you do in a poker game if you bet without looking at your cards.
+GR-22: Time is on your side when you own shares of superior companies. You can afford to be patient - even if you missed Wal-Mart in the first five years, it was a great stock to own in the next five years. Time is against you 
+GR-23: If you have the stomach for stocks but neither the time nor the inclination to do the homework, invest in equity mutual funds. Diversify across different fund styles (growth, value, small companies, large companies). Inv
+GR-24: Among the major stock markets of the world, the U.S. market ranks eighth in total return over the past decade. Take advantage of faster-growing economies by investing some portion of your assets in an overseas fund with 
+GR-25: In the long run, a portfolio of well-chosen stocks and/or equity mutual funds will always outperform a portfolio of bonds or a money-market account. In the long run, a portfolio of poorly chosen stocks won't outperform t
+
+## peters_principles (21)
+PP-01: When the operas outnumber the football games three to zero, you know there is something wrong with your life.
+PP-02: Gentlemen who prefer bonds don't know what they're missing.
+PP-03: Never invest in any idea you can't illustrate with a crayon.
+PP-04: You can't see the future through a rearview mirror.
+PP-05: There's no point paying Yo-Yo Ma to play a radio.
+PP-06: As long as you're picking a fund, you might as well pick a good one.
+PP-07: The extravagance of any corporate office is directly proportional to management's reluctance to reward the shareholders.
+PP-08: When yields on long-term government bonds exceed the dividend yield of the S&P 500 by 6 percent or more, sell your stocks and buy bonds - the only exception to the rule that owning stocks is better than owning bonds.
+PP-09: Not all common stocks are equally common.
+PP-10: Never look back when you're driving on the autobahn.
+PP-11: The best stock to buy may be the one you already own.
+PP-12: A sure cure for taking a stock for granted is a big drop in the price.
+PP-13: Never bet on a comeback while they're playing 'Taps.'
+PP-14: If you like the store, chances are you'll love the stock.
+PP-15: When insiders are buying, it's a good sign - unless they happen to be New England bankers.
+PP-16: In business, competition is never as healthy as total domination.
+PP-17: All else being equal, invest in the company with the fewest color photographs in the annual report.
+PP-18: When even the analysts are bored, it's time to start buying.
+PP-19: Unless you're a short seller or a poet looking for a wealthy spouse, it never pays to be pessimistic.
+PP-20: Corporations, like people, change their names for one of two reasons: either they've gotten married, or they've been involved in some fiasco that they hope the public will forget.
+PP-21: Whatever the queen is selling, buy it.
+
+## company_categories (8)
+CC-01: Slow Growers
+CC-02: Stalwarts
+CC-03: Fast Growers
+CC-04: Cyclicals
+CC-05: Turnarounds
+CC-06: Asset Plays
+CC-07: Category Transitions (meta-rule)
+CC-08: Risk/Reward Grid by Category
+
+## formulas (30)
+F-01: P/E Ratio (price-to-earnings) || P/E = Stock Price / Earnings per Share (trailing 12 months)
+F-02: Lynch's Fair-Price Rule (PEG logic) || Fairly priced stock: P/E = Earnings Growth Rate (in %). If P/E < Growth Rate, the stock may be a bargain; if P/E > Growth Rate, it is expensive.
+F-03: Dividend-Adjusted PEG (Lynch's refined formula) || (Long-term Earnings Growth Rate % + Dividend Yield %) / P/E ratio
+F-04: Percent of Sales (product impact test) || For a single-product idea: check what % of total company sales and profits that product represents before expecting it to move the stock.
+F-05: Net Cash Per Share (the cash floor) || Net Cash = (Cash + Marketable Securities) - Long-term Debt; Net Cash Per Share = Net Cash / Shares Outstanding. Effective purchase price = Stock Price
+F-06: Debt-to-Equity Ratio (the solvency test) || Compare equity to debt on the right side of the balance sheet. A normal corporate balance sheet has 75% equity / 25% debt.
+F-07: Dividend Record Analysis || Check: (1) has the dividend always been paid and routinely raised? (2) what % of earnings is paid out (payout ratio)? A low payout = cushion in hard t
+F-08: Book Value - the danger test || Compare stated book value to actual worth, especially: how close are the assets to finished products, and how much debt sits against them?
+F-09: Hidden Asset Detection || Look for assets carried at a fraction of true worth: natural resources at old cost; real estate at old cost; over-depreciated brands/franchises; subsi
+F-10: Cash Flow & Free Cash Flow || Price-to-Cash-Flow: a $20 stock with $2/share annual cash flow = 10:1 (the standard, matching the ~10% minimum long-term stock return). FREE cash flow
+F-11: Inventory Buildup Test || Compare inventory growth to sales growth (from the 'management's discussion' note and quarterly balance sheets). Inventories growing faster than sales
+F-12: Pension Plan Solvency Check || Compare pension fund ASSETS to VESTED BENEFIT liabilities (now disclosed in the annual report). Assets must exceed vested benefits; a deficit is a neg
+F-13: Growth Rate Math (why faster growers win) || Compound earnings growth: a 20% grower's $1 of earnings becomes $6.19 in 10 years; a 10% grower's $1 becomes $2.60. Same-multiple stock prices: $123.8
+F-14: Pretax Profit Margin (survival & rebound test) || Pretax Profit Margin = Pretax Profit / Sales. Compare within the SAME industry: the highest-margin company is the lowest-cost operator and the best su
+F-15: The Earnings Line (chart discipline) || Chart the stock price against the earnings line (both indexed) over 5+ years. Buy at or below the earnings line; the price line far above the earnings
+F-16: Five Ways to Increase Earnings (the story checklist) || A company can increase earnings only five ways: (1) reduce costs, (2) raise prices, (3) expand into new markets, (4) sell more of its product in old m
+F-17: Rule of 72 (doubling time) || Years to double = 72 / annual return (%). Same math applies to company earnings growth.
+F-18: Market Cap Tenbagger Test (hype filter) || Market Cap = Shares Outstanding x Current Price. For a stock to 10x, its market cap must 10x - so ask: what must the company EARN to support the targe
+F-19: Hotel Room-Night Rate Rule || Customers pay roughly 1/1,000 of a room's value per night: $400,000/room property charges ~$400/night; a $20,000/room budget motel charges ~$20/night.
+F-20: Comparables Valuation (per-store worth) || Company Market Value = (Share Price x Shares) - Net Debt; compare to recent private-market sales of similar companies (per store) to see if the parts 
+F-21: S&L / Bank Solvency Screen (E/A and asset quality) || Key ratio: Equity-to-Assets (E/A). Prefer E/A at or above 7.5% (5.5-6% is average; below 5% is the danger zone). Nonperforming assets below 2% of tota
+F-22: Thrift Conversion Math (the doubling of book value) || When a depositor-owned mutual thrift converts to stock: old $10M book + $10M new IPO cash = $20M book. Buying at the IPO price often means paying half
+F-23: Troubled Utility 4-Stage Cycle || Stage 1 (disaster): stock loses 40-80%, sells at 20-30% of book. Stage 2 (crisis management): dividend reduced or eliminated. Stage 3 (financial stabi
+F-24: Pent-Up Demand Units (cyclical timing) || Compare actual industry sales to the demographic trend line; count the accumulated shortfall ('units of pent-up demand'). After 4-5 years below trend,
+F-25: Sum-of-the-Parts Valuation || Value each division: Division Earnings x generic P/E (8-10x average earnings for a cyclical; 3-4x peak earnings); sum the parts and subtract debt. If 
+F-26: The Reward Question (upside-first sizing) || Before buying a risky-but-promising stock ask: 'If things go right, how much can I earn? What's the reward side of the equation?' When a company could
+F-27: Six-of-Ten Winners (portfolio math) || With losses capped at -100% each and gains unlimited, a 60% hit rate with a couple of 10-baggers produces a satisfying lifetime result. Invest $1,000 
+F-28: The 12-15% Picker's Hurdle (return benchmark) || Generic stock return: 9-10%/yr. To justify picking your own stocks, target a NET 12-15% compounded. Count ALL costs: commissions (1-2% each way), news
+F-29: Magellan-Style Category Allocation (institutional template) || Lynch's fund template: never more than 30-40% of assets in growth stocks; about 10-20% in stalwarts; 10-20% in cyclicals; the rest in turnarounds. Per
+F-30: New Horizons Indicator (small-cap vs. large-cap gauge) || Ratio = P/E of T. Rowe Price New Horizons Fund (small-cap proxy) / P/E of the S&P 500. Near 2.0 = avoid emerging growth, concentrate on the S&P; below
+
+## core_strategies (20)
+CS-01: Invest in what you know (the central doctrine)
+CS-02: The amateur's edge over professionals
+CS-03: The two-minute drill (state the story before you buy)
+CS-04: Categorize before you analyze (six-category system)
+CS-05: Buy the stock of the business model, not the industry hype (three growth phases)
+CS-06: Wait for the earnings, then buy the proven cloner
+CS-07: The perfect stock checklist (13 attributes of the ideal company)
+CS-08: Buy spin-offs, not hot IPOs
+CS-09: Favor low institutional ownership
+CS-10: Watch insider buying; discount insider selling
+CS-11: Buy companies that buy back their own shares
+CS-12: Ask the competitors (the rarest research signal)
+CS-13: Buy the strongest companies in the most-hated sectors (bad-news prospecting)
+CS-14: Buy below the company's own buyback price; buy below book only when verified
+CS-15: Small position now, add in the selloff
+CS-16: Wait for proof, not promises
+CS-17: Stay in the market; rotate by fundamentals
+CS-18: Buy on a regular schedule (dollar-cost averaging)
+CS-19: The 'be here now' rule (ignore price history)
+CS-20: Buy the best company, not the cheapest one
+
+## buying_strategies (8)
+BS-01: The best time to buy is when you find solid merchandise at a good price
+BS-02: Shop the end-of-year tax selling (October-December)
+BS-03: Buy during collapses, drops, burps, hiccups, and freefalls
+BS-04: Keep a wish list of companies at lower prices
+BS-05: Buy when the prevailing opinion is most negative (verify the facts first)
+BS-06: Buy cyclical recoveries with survivable balance sheets
+BS-07: Buy troubled utilities at dividend omission; hold to restoration
+BS-08: Buy when even the analysts are bored / the last analyst left years ago
+
+## selling_strategies (10)
+SS-00: Selling meta-rule: sell the story, not the price
+SS-01: When to sell a slow grower
+SS-02: When to sell a stalwart
+SS-03: When to sell a cyclical
+SS-04: When to sell a fast grower
+SS-05: When to sell a turnaround
+SS-06: When to sell an asset play
+SS-07: Let the tenbagger run (never clip the flower)
+SS-08: Sell immediately when the story breaks
+SS-09: Sell stocks only on company fundamentals - never on market forecasts
+
+## portfolio_rules (7)
+PD-01: Own 3-10 stocks, only where you have an edge
+PD-02: The amateur can follow 8-12 companies; max 5 in the portfolio
+PD-03: Set realistic expectations: 12-15% net is a great result
+PD-04: Stay fully invested; keep the stock allocation to the limit of your tolerance
+PD-05: Only invest money you won't need for years (the mirror test)
+PD-06: Give the portfolio a six-month checkup
+PD-07: Year-end portfolio review: find a reason next year will be better
+
+## research_methods (11)
+RM-01: All the pertinent facts are public (the amateur's library)
+RM-02: Squeeze your broker (you're paying for it)
+RM-03: Call the company's investor relations office
+RM-04: Trust the facts, ignore the adjectives
+RM-05: Visit headquarters - frugal offices are bullish
+RM-06: The minutes-only annual report drill
+RM-07: Kick the tires (store visits and parking lots)
+RM-08: Value Line and S&P tear sheets
+RM-09: Art + science + legwork (the three-legged method)
+RM-10: Talk to one representative of every industry monthly (early-warning system)
+RM-11: The too-rich representative test
+
+## mistakes_to_avoid (23)
+MA-01: Buying the hottest stock in the hottest industry
+MA-02: Buying 'the next IBM / McDonald's / Intel / Disney'
+MA-03: Diworseification (bad diversification / overpriced acquisitions)
+MA-04: Whisper stocks and long shots
+MA-05: Buying dependent middlemen (25-50% of sales to one customer)
+MA-06: Falling for a flashy name
+MA-07: Buying stocks with excessively high P/Es
+MA-08: Options, futures, and shorting
+MA-09: Pulling out the flowers and watering the weeds
+MA-10: Buying on a rising price while fundamentals fall (Texas Air syndrome)
+MA-11: Trying to catch the falling knife (bottom-fishing)
+MA-12: Believing 'they always come back'
+MA-13: Confusing a cheap share price with a cheap stock
+MA-14: Envy-driven investing (regarding others' gains as your losses)
+MA-15: Believing up = right, down = wrong
+MA-16: Holding cyclicals through the downturn (the 'safe blue chip' trap)
+MA-17: Buying overexpansion stories (more than ~100 new units a year)
+MA-18: Buying unmeasurable catastrophes
+MA-19: Buying on margin
+MA-20: Weekend worrying / doom-following
+MA-21: The three emotional states: concern, complacency, capitulation
+MA-22: Accepting buyout premiums for your best growers
+MA-23: Buying the sector's cheapest stock instead of its best
+
+## twelve_silliest_sayings (12)
+SS-1: "If it's gone this low, it can't go much lower."
+SS-2: "You can always tell when a stock's hit bottom."
+SS-3: "If it's gone this high, how can it possibly go higher?"
+SS-4: "It's only $3 a share - what can I lose?"
+SS-5: "Eventually they always come back."
+SS-6: "It's always darkest before the dawn."
+SS-7: "When it rebounds to $10, I'll sell."
+SS-8: "Conservative stocks don't fluctuate much."
+SS-9: "It's taking too long to happen."
+SS-10: "Look at all the money I've lost - I didn't buy it!"
+SS-11: "I missed that one, so I'll catch the next one."
+SS-12: "Up means I'm right; down means I'm wrong." (and its cousin: 'The stock knows I own it')
+
+## fund_investing (8)
+FI-01: Index funds are the honest default
+FI-02: Divide money among 3-4 fund types; new money goes to the laggard
+FI-03: Never chase hot fund performance; stick with solid performers
+FI-04: Skip bond funds; buy Treasuries directly
+FI-05: For income needs, sell shares instead of owning bonds
+FI-06: Dividend achievers as a portfolio
+FI-07: Keep some money overseas
+FI-08: Money you'll need within months-to-a-year: money market is fine
+
+## sector_playbooks (7)
+SP-01: ?
+SP-02: ?
+SP-03: ?
+SP-04: ?
+SP-05: ?
+SP-06: ?
+SP-07: ?
+
+## market_psychology (14)
+MP-01: The Even Bigger Picture: stocks win long-term
+MP-02: Declines are routine weather, not the apocalypse
+MP-03: Never sell out of fear; the losses belong only to those who take them
+MP-04: The wall of worry never falls
+MP-05: The professional crowd is late (the rent-a-stock market)
+MP-06: Contrarianism = buying what nobody cares about
+MP-07: Ignore the macro forecasters - including the famous ones
+MP-08: The market moves opposite fundamentals short-term
+MP-09: The Monday effect
+MP-10: This is not 1929: structural knowledge kills false analogies
+MP-11: Manias at both extremes collapse
+MP-12: Be ready for the 50% annual swing
+MP-13: Fully invested, fully faithful (caught with your pants up)
+MP-14: Patience: most of the money is made in years three and four
+
+## checklists (dict)
+  final_checklist_stocks_in_general: {'id': 'CL-01', 'title': 'The Final Checklist - Stocks in General', 'source_book': 'One Up on Wall Street', 'chapter': '15 - The Final Checklist', 'it
+  final_checklist_by_category: {'id': 'CL-02', 'title': 'The Final Checklist - By Category', 'source_book': 'One Up on Wall Street', 'chapter': '15 - The Final Checklist', 'items': 
+  ch15_pointers: {'id': 'CL-03', 'title': "Lynch's Summary Pointers (end of Part II)", 'source_book': 'One Up on Wall Street', 'chapter': '15 - The Final Checklist (bu
+  mirror_test: {'id': 'CL-04', 'title': 'The Mirror Test (before you buy a share of anything)', 'source_book': 'One Up on Wall Street', 'chapter': '4 - Passing the M
+  closing_checklist: {'id': 'CL-05', 'title': 'The Closing Checklist (end of One Up on Wall Street)', 'source_book': 'One Up on Wall Street', 'chapter': '20 - closing chec
+  restaurant_retail_checklist: {'id': 'CL-06', 'title': 'Restaurant / Retail Company Checklist', 'source_book': 'Beating the Street', 'chapter': '20 - The Restaurant Stocks; 8 - Sho

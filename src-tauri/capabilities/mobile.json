@@ -1,0 +1,10 @@
+{
+  "identifier": "mobile",
+  "platforms": ["android"],
+  "description": "Android capability for the main window: the pairing page is a static asset that uses core defaults only; after pairing the webview serves the remote terminal, which never receives IPC. The shell and updater grants stay desktop-only in default.json because those plugins are not compiled into the mobile build.",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "notification:default"
+  ]
+}

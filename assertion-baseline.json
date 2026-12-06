@@ -1,0 +1,5 @@
+{
+  "nonNullAssertions": 1713,
+  "frozenAt": "2026-12-05T14:32:23.041Z",
+  "frozenNote": "2026-12-05 V1.1.67 re-freeze: +17 over the 2026-12-05T10:28 baseline are the Halan canon's own prose exclamation marks inside masters-canon.ts STRING fields (the book's 'Don't Stash That Cash!' chapter title cited in 14+ source lines + 4 verbatim quotes ending in '!'), NOT code assertions \u2014 verified per-match; the same pass ALSO removed 3 real non-null assertions the V1.1.66 session had added without re-freezing (swing-ai-service.ts x2, history-cap.ts x1 \u2014 explicit null checks now)."
+}

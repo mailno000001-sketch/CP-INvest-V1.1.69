@@ -1,0 +1,288 @@
+name: Build Windows Offline Installer (.exe, WebView2 embedded)
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag to publish (blank = auto 'v' + package.json version)"
+        required: false
+        default: ""
+      mark_prerelease:
+        description: "Mark the published release as a pre-release"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-windows-offline-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build the offline Windows installer (WebView2 fixed runtime)
+    runs-on: windows-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v5
+
+      - name: Enable long paths (Windows)
+        run: powershell -NoProfile -Command "Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem' -Name 'LongPathsEnabled' -Value 1"
+
+      - name: Install bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install Node.js 22 (tooling for assemble step)
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Verify version sync (package.json · tauri.conf.json · Cargo.toml · Cargo.lock · release zip)
+        run: bun scripts/version-sync.ts
+
+      - name: Verify the pinned Tauri CLI is installed
+        run: |
+          set -euo pipefail
+          bunx tauri --version
+
+      - name: Validate tauri.conf.json against the pinned CLI schema
+        run: |
+          set -euo pipefail
+          bunx tauri info >/dev/null
+          echo "tauri.conf.json passes the pinned tauri-cli config-schema validation"
+
+      - name: Generate the Prisma client
+        run: bunx prisma generate
+
+      - name: Point DATABASE_URL at a pristine desktop.db
+        run: echo "DATABASE_URL=file:$(cygpath -m "$PWD")/db/desktop.db" >> "$GITHUB_ENV"
+
+      - name: Create the pristine schema-only database
+        run: |
+          set -euo pipefail
+          mkdir -p db
+          bunx prisma db push --accept-data-loss
+          bun prisma/seed.ts
+          test -f db/desktop.db || { echo "::error::prisma db push did not create db/desktop.db"; exit 1; }
+          ls -la db/
+
+      - name: Build the Next.js app (standalone server, webpack)
+        run: |
+          set -euo pipefail
+          bunx next build --webpack
+          test -f .next/standalone/server.js || { echo "::error::.next/standalone/server.js missing — the build produced no standalone output (check next.config.ts output:standalone)"; exit 1; }
+          echo "standalone build verified: .next/standalone/server.js present ($(du -sh .next/standalone 2>/dev/null | cut -f1))"
+
+      - name: Download portable Node.js (bundled as the app-server sidecar)
+        run: |
+          set -euo pipefail
+          curl -fL -o node.zip https://nodejs.org/dist/v22.14.0/node-v22.14.0-win-x64.zip
+          /c/Windows/System32/tar.exe -xf node.zip
+          test -f node-v22.14.0-win-x64/node.exe || { echo "::error::portable node.exe not found after extract"; exit 1; }
+
+      - name: Download and extract the WebView2 fixed-version runtime
+        run: |
+          set -euo pipefail
+          PAGE_URL="https://developer.microsoft.com/en-us/microsoft-edge/webview2/"
+          PINNED_URL="https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/ecc2761e-1380-46ee-9552-995b039e4e47/Microsoft.WebView2.FixedVersionRuntime.158.0.4370.33.x64.cab"
+          URL=""
+          if curl -fsSL --retry 3 --retry-delay 5 "$PAGE_URL" -o webview2-page.html; then
+            URL="$(sed 's/\\u002F/\//g' webview2-page.html | grep -oE 'https://msedge\.sf\.dl\.delivery\.mp\.microsoft\.com/filestreamingservice/files/[0-9a-fA-F-]{36}/Microsoft\.WebView2\.FixedVersionRuntime\.[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+\.x64\.cab' | head -n 1 || true)"
+          else
+            echo "::warning::could not fetch $PAGE_URL — trying the pinned fixed-runtime URL"
+          fi
+          if [ -z "$URL" ]; then
+            echo "::warning::no x64 fixed-runtime CAB link resolved from the WebView2 download page — falling back to the pinned URL"
+            URL="$PINNED_URL"
+          fi
+          echo "WebView2 fixed-version runtime CAB: $URL"
+          curl -fL --retry 3 --retry-delay 10 -o webview2.cab "$URL"
+          ls -la webview2.cab
+          MAGIC="$(head -c 4 webview2.cab)"
+          if [ "$MAGIC" != "MSCF" ]; then
+            echo "::error::webview2.cab is not a Microsoft CAB (leading bytes: '$MAGIC') — the URL served something other than the fixed-runtime CAB (the old fwlink go.microsoft.com/fwlink/?linkid=2096961 now redirects to a Learn docs HTML page)"
+            exit 1
+          fi
+          mkdir -p webview2-extract
+          powershell -NoProfile -Command '$ErrorActionPreference = "Stop"; $expandExe = "$env:SystemRoot\System32\expand.exe"; $cab = "$env:GITHUB_WORKSPACE\webview2.cab"; $dest = "$env:GITHUB_WORKSPACE\webview2-extract"; if (-not (Test-Path -LiteralPath $expandExe)) { Write-Error "Windows CAB tool not found at $expandExe"; exit 127 }; & $expandExe "$cab" -F:* "$dest"; if ($LASTEXITCODE -ne 0) { Write-Error "expand.exe failed with exit code $LASTEXITCODE while extracting $cab into $dest"; exit $LASTEXITCODE }'
+          RUNTIME_EXE="$(find "$GITHUB_WORKSPACE/webview2-extract" -type f -iname 'msedgewebview2.exe' -print -quit)"
+          if [ -z "$RUNTIME_EXE" ]; then
+            echo "::error::no msedgewebview2.exe found after extracting webview2.cab — the fixed-runtime root directory cannot be located (WebView2Loader.dll never ships inside the runtime CAB; wry bundles the loader with the app itself, and msedgewebview2.exe is the runtime-root marker)"
+            find "$GITHUB_WORKSPACE/webview2-extract" -maxdepth 3 | head -50 || true
+            exit 1
+          fi
+          WEBVIEW2_ROOT="$(cygpath -m "$(dirname "$RUNTIME_EXE")")"
+          echo "webview2 fixed runtime root: $WEBVIEW2_ROOT ($(find "$(dirname "$RUNTIME_EXE")" -type f | wc -l) files)"
+          echo "WEBVIEW2_ROOT=$WEBVIEW2_ROOT" >> "$GITHUB_ENV"
+
+      - name: Assemble the desktop payload (src-tauri/app + sidecar exe + WebView2 runtime)
+        run: |
+          set -euo pipefail
+          node --version
+          DESKTOP_DB="$(cygpath -m "$PWD")/db/desktop.db"
+          NODE_EXE="$(cygpath -m "$PWD")/node-v22.14.0-win-x64/node.exe"
+          echo "DESKTOP_DB=$DESKTOP_DB"
+          echo "NODE_EXE=$NODE_EXE"
+          echo "WEBVIEW2_ROOT=$WEBVIEW2_ROOT"
+          DESKTOP_DB="$DESKTOP_DB" NODE_EXE="$NODE_EXE" node scripts/assemble-desktop.mjs --check
+          DESKTOP_DB="$DESKTOP_DB" NODE_EXE="$NODE_EXE" node scripts/assemble-desktop.mjs --webview2 "$WEBVIEW2_ROOT"
+          test -f src-tauri/app/server.js || { echo "::error::assemble step finished but src-tauri/app/server.js is missing"; exit 1; }
+          test -d src-tauri/app/.next/static || { echo "::error::assemble step finished but src-tauri/app/.next/static is missing"; exit 1; }
+          test -f src-tauri/app/db/custom.db || { echo "::error::assemble step finished but src-tauri/app/db/custom.db is missing"; exit 1; }
+          test -f "src-tauri/binaries/app-server-x86_64-pc-windows-msvc.exe" || { echo "::error::src-tauri/binaries/app-server-x86_64-pc-windows-msvc.exe missing — the Node sidecar was not assembled"; exit 1; }
+          test -f src-tauri/webview2-fixed-runtime/msedgewebview2.exe || { echo "::error::src-tauri/webview2-fixed-runtime/msedgewebview2.exe missing — the WebView2 fixed runtime was not assembled (WebView2Loader.dll ships with the app via wry, not inside the runtime)"; exit 1; }
+
+      - name: Install the Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Cache the Rust build
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Write the offline CI config overlay (fixed WebView2 runtime + updater endpoint)
+        id: tauri_config
+        run: |
+          set -euo pipefail
+          UPDATER_ENDPOINT="https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/latest.json"
+          echo "updater endpoint baked into this build: $UPDATER_ENDPOINT"
+          node -e '
+            const fs = require("fs");
+            const overlay = {
+              bundle: { windows: { webviewInstallMode: { type: "fixedRuntime", path: "webview2-fixed-runtime/" } } },
+              plugins: { updater: { endpoints: [process.argv[1]] } },
+            };
+            fs.writeFileSync("src-tauri/tauri.ci.conf.json", JSON.stringify(overlay, null, 2) + "\n");
+            const json = JSON.stringify(overlay);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, "config_json=" + json + "\n");
+            console.log("wrote src-tauri/tauri.ci.conf.json and the inline --config JSON: " + json);
+          ' "$UPDATER_ENDPOINT"
+
+      - name: Build the offline Tauri Windows installer (.exe, fixed WebView2 runtime)
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: src-tauri
+          tauriScript: bunx tauri
+          args: --target x86_64-pc-windows-msvc --bundles nsis --verbose --config '${{ steps.tauri_config.outputs.config_json }}'
+
+      - name: Locate the built NSIS installer (with diagnostics)
+        run: |
+          set -euo pipefail
+          TRIPLE="x86_64-pc-windows-msvc"
+          TRIPLE_DIR="src-tauri/target/$TRIPLE/release/bundle/nsis"
+          HOST_DIR="src-tauri/target/release/bundle/nsis"
+          echo "== expected NSIS output locations =="
+          echo "  with --target $TRIPLE (what this workflow builds with): $TRIPLE_DIR"
+          echo "  host build (no --target):                              $HOST_DIR"
+          NSIS_DIR=""
+          if ls "$TRIPLE_DIR"/*.exe >/dev/null 2>&1; then
+            NSIS_DIR="$TRIPLE_DIR"
+          elif ls "$HOST_DIR"/*.exe >/dev/null 2>&1; then
+            NSIS_DIR="$HOST_DIR"
+            echo "::warning::bundle found in the host-layout $HOST_DIR — expected the --target layout $TRIPLE_DIR"
+          else
+            echo "::error::the tauri build step above exited 0 but produced no NSIS installer (*.exe) under src-tauri/target — the real failure is in that step's log above (cargo/NSIS output); this step only reports the missing bundle."
+            find src-tauri/target -maxdepth 5 -type d | sort | head -60 || true
+            find src-tauri/target -name '*.exe' | head -20 || true
+            exit 1
+          fi
+          echo "NSIS_DIR=$NSIS_DIR" >> "$GITHUB_ENV"
+          echo "== NSIS bundle directory: $NSIS_DIR =="
+          ls -la "$NSIS_DIR"
+          echo "offline installer size: $(du -sh "$NSIS_DIR" | cut -f1) (the fixed WebView2 runtime adds ~440 MB)"
+
+      - name: Stage the release assets (clear, versioned names)
+        run: |
+          set -euo pipefail
+          VERSION="$(node -p "require('./package.json').version")"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          mkdir -p release-assets
+          EXE_SRC="$(ls "$NSIS_DIR"/*-setup.exe | head -n 1)"
+          EXE_OUT="release-assets/CP INvest V${VERSION} Windows Offline Setup.exe"
+          cp "$EXE_SRC" "$EXE_OUT"
+          ls -la release-assets/
+          echo "staged: $EXE_OUT ($(du -sh "$EXE_OUT" | cut -f1))"
+
+      - name: Build the release zip (source archive, same artifact as the web download)
+        run: |
+          set -euo pipefail
+          bun scripts/build-release-zip.ts
+          cp "public/CP INvest V${VERSION}.zip" "public/CP INvest V${VERSION}.zip.sha256" release-assets/
+          ls -la release-assets/
+
+      - name: Upload the offline installer artifact (versioned name)
+        uses: actions/upload-artifact@v5
+        with:
+          name: CP-INvest-v${{ env.VERSION }}-Windows-Offline-Setup
+          path: release-assets/*.exe
+          if-no-files-found: error
+
+      - name: Upload the release zip artifact (versioned name)
+        uses: actions/upload-artifact@v5
+        with:
+          name: CP-INvest-v${{ env.VERSION }}-Release-Zip
+          path: |
+            release-assets/*.zip
+            release-assets/*.sha256
+          if-no-files-found: error
+
+      - name: Publish the GitHub Release (the exe + zip land on the Releases page — no artifact hunting)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG="${{ inputs.release_tag }}"
+          if [ -z "$TAG" ]; then TAG="v${VERSION}"; fi
+          echo "publishing release tag: $TAG"
+          PRE="${{ inputs.mark_prerelease && 'true' || 'false' }}"
+          NOTES="$(printf 'CP INvest v%s — offline Windows installer with the WebView2 fixed runtime embedded.\n\n- `CP INvest V%s Windows Offline Setup.exe` — full offline installer (no WebView2 download at install time)\n- `CP INvest V%s.zip` — the source release zip (same artifact as the web download) + `.sha256` checksum\n\nBuilt from commit %s.' "$VERSION" "$VERSION" "$VERSION" "$GITHUB_SHA")"
+          if gh release view "$TAG" --json name >/dev/null 2>&1; then
+            echo "release $TAG exists — updating assets"
+            gh release edit "$TAG" --notes "$NOTES"
+          else
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "CP INvest v${VERSION} — Windows Offline Installer" --notes "$NOTES" ${PRE:+--prerelease}
+          fi
+          gh release upload "$TAG" \
+            "release-assets/CP INvest V${VERSION} Windows Offline Setup.exe" \
+            "release-assets/CP INvest V${VERSION}.zip" \
+            "release-assets/CP INvest V${VERSION}.zip.sha256" \
+            --clobber
+          echo "RELEASE_TAG=$TAG" >> "$GITHUB_ENV"
+          gh release view "$TAG" --json assets --jq '.assets[].name'
+
+      - name: Write the job summary (direct download links — nothing to hunt for)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG="${RELEASE_TAG}"
+          REPO_URL="https://github.com/${GITHUB_REPOSITORY}"
+          ENC() { echo "$1" | sed 's/ /%20/g'; }
+          EXE_URL="$REPO_URL/releases/download/$(ENC "$TAG")/$(ENC "CP INvest V${VERSION} Windows Offline Setup.exe")"
+          ZIP_URL="$REPO_URL/releases/download/$(ENC "$TAG")/$(ENC "CP INvest V${VERSION}.zip")"
+          SHA_URL="$REPO_URL/releases/download/$(ENC "$TAG")/$(ENC "CP INvest V${VERSION}.zip.sha256")"
+          {
+            echo "## CP INvest v${VERSION} — downloads (no hunting required)"
+            echo ""
+            echo "| Asset | Link |"
+            echo "|---|---|"
+            echo "| Windows offline installer (.exe, WebView2 embedded) | [CP INvest V${VERSION} Windows Offline Setup.exe](${EXE_URL}) |"
+            echo "| Release zip (source, same as the web download) | [CP INvest V${VERSION}.zip](${ZIP_URL}) |"
+            echo "| Checksum | [CP INvest V${VERSION}.zip.sha256](${SHA_URL}) |"
+            echo ""
+            echo "Release page: [$TAG](${REPO_URL}/releases/tags/$(ENC "$TAG")) · all releases: [Releases](${REPO_URL}/releases)"
+            echo ""
+            echo "The same files are also attached as run artifacts: \`CP-INvest-v${VERSION}-Windows-Offline-Setup\` and \`CP-INvest-v${VERSION}-Release-Zip\` (Actions → this run → Artifacts) — but the Release links above are permanent and need no login."
+          } >> "$GITHUB_STEP_SUMMARY"

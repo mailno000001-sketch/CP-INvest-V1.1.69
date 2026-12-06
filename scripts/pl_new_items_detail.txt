@@ -1,0 +1,133 @@
+### golden_rules GR-24
+rule: Among the major stock markets of the world, the U.S. market ranks eighth in total return over the past decade. Take advantage of faster-growing economies by investing some portion of your assets in an overseas fund with a good record.
+explanation: Home-country investors miss faster growth elsewhere; a modest international allocation captures it.
+example: In the 1980s foreign markets outperformed the U.S.; European companies were often so underfollowed that Volvo was covered by one analyst without a computer.
+
+### peters_principles PP-01
+principle: When the operas outnumber the football games three to zero, you know there is something wrong with your life.
+meaning: Work/leisure balance warning sign: when work crowds out everything you love, your judgment and life suffer.
+example: Lynch realized managing 1,400 stocks had consumed his life, prompting his 1990 retirement from Magellan.
+
+### peters_principles PP-04
+principle: You can't see the future through a rearview mirror.
+meaning: Past performance and last year's winners tell you nothing about the future.
+example: The 1988 Barron's Roundtable's bearish 'rearview' predictions (Dow to 1,500) were followed by the market doubling; funds that won the last 3 years lagged the S&P by 2.05% a year when chased (1981-90 study).
+
+### peters_principles PP-06
+principle: As long as you're picking a fund, you might as well pick a good one.
+meaning: Most funds underperform the index, so select on record, fees and consistency - or just index.
+example: Up to 75% of equity funds failed to beat the market indexes over the decade to 1993; 1990 was the eighth straight year the average fund lost to the S&P 500.
+
+### peters_principles PP-08
+principle: When yields on long-term government bonds exceed the dividend yield of the S&P 500 by 6 percent or more, sell your stocks and buy bonds - the only exception to the rule that owning stocks is better than owning bonds.
+meaning: A single measurable condition switches the stocks-vs-bonds answer. In early 1982, long Treasuries yielded 13-14% while the S&P dividend yield was ~5.5%, triggering the rare switch.
+example: Bonds briefly became Magellan's biggest position in 1982; both stocks and bonds then rallied hugely as rates fell (the S&P 500 rose fourfold from 1982 to 1990).
+
+### peters_principles PP-10
+principle: Never look back when you're driving on the autobahn.
+meaning: Don't dwell on stocks you sold or missed - what matters is what you own now, priced against today's fundamentals.
+example: Lynch sold Toys 'R' Us at $5 (it later hit $25); he missed Dreyfus (a 100-bagger for others). Regret must not drive the next decision.
+
+### formulas F-24
+name: Pent-Up Demand Units (cyclical timing)
+formula: Compare actual industry sales to the demographic trend line; count the accumulated shortfall ('units of pent-up demand'). After 4-5 years below trend, it takes 4-5 years above trend to satisfy the backlog.
+interpretation: The most reliable cyclical-turn indicator: cars bought vs. cars worn out. Do not sell the recovery too early - the boom lasts as long as the backlog. Used-car prices rising are another timing clue.
+benchmarks: An up cycle normally runs 5-6 years before pent-up demand is satisfied.
+example: 1980-83: car sales lagged the trend by 7 million vehicles; 1984-89: sales exceeded trend by a combined 7.8M units. By end-1993 another 5.6M units of pent-up demand had built - pointing to a 1994-96 boom.
+
+### formulas F-30
+name: New Horizons Indicator (small-cap vs. large-cap gauge)
+formula: Ratio = P/E of T. Rowe Price New Horizons Fund (small-cap proxy) / P/E of the S&P 500. Near 2.0 = avoid emerging growth, concentrate on the S&P; below 1.2 = the best time to buy emerging growth stocks.
+interpretation: A simple relative-valuation gauge for the small-cap sector. Small-cap rallies take 2+ years to develop, so patience is required after the signal.
+benchmarks: The ratio oscillates roughly between 1.0 (small stocks dirt cheap) and 2.0 (mania).
+example: The 2.0 level was hit only twice in 20 years (1972 and 1983); both times small stocks got clobbered for years afterward. Below 1.2 signaled the small-cap booms (Russell 2000 +62.4% in 1991).
+
+### core_strategies CS-18
+strategy: Buy on a regular schedule (dollar-cost averaging)
+details: 'The best way not to be scared out of stocks is to buy them on a regular schedule, month in and month out' - as 401(k) and investment-club investors do. Automatic investing removes the emotion of timing decisions; people who invest only when they feel confident buy exactly at the top.
+example: 401(k) and investment-club money outperformed the money individuals moved in and out of the market as their confidence rose and fell.
+
+### buying_strategies BS-04
+strategy: Keep a wish list of companies at lower prices
+details: Decide in advance (calmly) which excellent companies you would own at lower prices, so the correction becomes a shopping list rather than a panic. Declines are 'great opportunities to buy stocks in companies you like.'
+example: Corrections of 10%+ come every couple of years, bear markets (20%+) about every 6 years, severe bears (30%+) five times since 1929-32 - the wish list gets its chances.
+
+### portfolio_rules PD-07
+rule: Year-end portfolio review: find a reason next year will be better
+details: Go over your holdings company by company and try to find a reason the next year will be better than the last. If you can't find one: 'why do I own this stock?' Each company's story is a continuing saga to be followed for new plot twists - unless it goes bankrupt, the story is never over.
+example: Pier 1 was held despite a 17-cent quarter vs. 18-20 cent estimates, because debt was cut, inventory reduced, and dying competitors left it 'a virtual monopoly on wicker side tables.'
+
+### research_methods RM-06
+method: The minutes-only annual report drill
+details: Skip the glossy pages entirely ('the cheaper the paper, the more valuable the information'); go straight to the Consolidated Balance Sheet: (1) cash position vs. prior year, (2) long-term debt vs. prior year, (3) the 10-year financial summary for shares outstanding. Cash up + debt down + shares shrinking = prosperity signal. Then compute net cash per share and the effective purchase price.
+example: Ford's 1987 report: $10.1B cash (up vs. 1986), long-term debt $1.75B (down), 511M shares (reduced two years running) - $16.30 net cash per share.
+
+### research_methods RM-09
+method: Art + science + legwork (the three-legged method)
+details: 'Stockpicking is both an art and a science, but too much of either is a dangerous thing.' Science = the numbers (balance sheet, p/e, growth). Art = the qualitative story (niches, management, products). Legwork = calls, visits, store checks. 'If you could tell the future from a balance sheet, mathematicians and accountants would be the richest people in the world.'
+example: Professionals scramble to buy Bridge/Shark/Bloomberg/First Call terminals 'when they ought to be spending more time at the mall... Trust me, Warren Buffett doesn't use this stuff.'
+
+### mistakes_to_avoid MA-10
+mistake: Buying on a rising price while fundamentals fall (Texas Air syndrome)
+details: The rising price seduces you into ignoring daily evidence that the business is deteriorating. Recheck the fundamentals; if you wouldn't buy more, consider that you should be selling.
+example: Lynch bought Texas Air at $48 (1987) as service collapsed - lost his biggest loser (-$33M) and sold out at $15; the stock hit $9 by end-1987 after a tenbagger run to $51.50.
+
+### mistakes_to_avoid MA-11
+mistake: Trying to catch the falling knife (bottom-fishing)
+details: 'Trying to catch the bottom on a falling stock is like trying to catch a falling knife' - wait until it hits the ground, sticks, vibrates, and settles. Buy turnarounds for fundamental reasons (e.g., $11/share in cash with the stock at $14), never merely because the price has fallen.
+example: Kaiser Industries: $25 to $13 to $11 ('inconceivable' it goes below $7.50) to $4 (the whole company cost the price of four 747s) before rebounding to $30. Polaroid fell from $143.50 to $14.125 - 'there's simply no rule that tells you how low a stock can go.'
+
+### mistakes_to_avoid MA-14
+mistake: Envy-driven investing (regarding others' gains as your losses)
+details: 'Regarding somebody else's gains as your own personal losses is not a productive attitude... it can only lead to total madness.' And chasing 'the next one' after missing an original usually converts a costless non-event into a real loss - 'it's better to buy the original good company at a high price than jump on the next one at a bargain price.'
+example: Crown, Cork & Seal at 50 cents a share: the money you never invested is still in your wallet. Missed Toys 'R' Us, so bought Greenman Brothers (went down); Home Depot up 25-fold while 'next one' Scotty's rose 25-30%.
+
+### mistakes_to_avoid MA-19
+mistake: Buying on margin
+details: Every margin dip demands fresh cash; a house never does. Margin turns temporary declines into forced liquidations - 'the losses of last October were only losses to people who took the losses: the margin player, the risk arbitrageur, the options player.'
+example: The real-estate agent never calls at midnight demanding $20,000 by 11 a.m. or two bedrooms must go - but the margin clerk does.
+
+### fund_investing FI-01
+rule: Index funds are the honest default
+details: Up to 75% of equity funds failed to beat the market indexes over the decade; 1990 was the eighth straight year the average fund lost to the S&P 500. 'There's something to be said for the dart-board method: buy the whole dart board.' If you don't want to pick stocks or funds, buy the index.
+example: $100,000 in the Vanguard 500 index fund (Jan 1, 1983) became $308,450 by Jan 1, 1991, vs. $236,367 in the average managed equity fund.
+
+### fund_investing FI-02
+rule: Divide money among 3-4 fund types; new money goes to the laggard
+details: 'It's best to divide your money among three or four types of stock funds (growth, value, emerging growth, etc.) so you'll always have some money invested in the most profitable sector.' When adding money, put it into the fund invested in the sector that has LAGGED the market for several years (rebalance with new money, not by switching - taxes penalize switching).
+example: The S&P rose 114.58% (1985-90) while the Russell 2000 gained only 47.65%; in 1991 the Russell surged 62.4% and some emerging-growth funds gained 70-80%. Value funds led for eight years, then lagged as growth took over.
+
+### fund_investing FI-03
+rule: Never chase hot fund performance; stick with solid performers
+details: 'Trying to pick tomorrow's winning fund based on yesterday's performance is a difficult if not futile task. Constantly switching your money from one fund to another is an expensive habit that is harmful to your net worth.' Investors abandon a style at precisely the wrong moment. The capital-gains tax penalizes switching; if your funds have done well, stick with them.
+example: An Investment Vision study: buying each year's best 3-year performer lagged the S&P by 2.05% a year (1981-90); the 1-year Lipper winner is usually a sector bet that lands at the bottom next year. For bear-market durability, look at the Forbes Honor Roll (funds that survived two bull and two bear markets).
+
+### fund_investing FI-05
+rule: For income needs, sell shares instead of owning bonds
+details: To fund retirement income from a stock portfolio, sell a fixed dollar amount of shares annually instead of shifting to bonds. Dividend growth compounds: a 3% yielder that raises its dividend grows the income stream faster than a bond's fixed coupon.
+example: Beckwitt's math: $100,000 all in stocks, selling $4,000 of stock a year for income - after 20 years the portfolio is $349,140 with $146,820 of income already collected; even a 25% overnight crash leaves $185,350 - roughly double the bond path.
+
+### fund_investing FI-08
+rule: Money you'll need within months-to-a-year: money market is fine
+details: Short-term reserves can sit in money-market funds: with inflation at 2.5% and money markets paying 3.5%, 'at least you're 1 percent ahead of the game' - a safer parking spot than long-term bonds for near-term needs. Never buy stocks with money you'll need to spend in the next twelve months (college, weddings).
+example: Corrections come every couple of years and bear markets every six on average - so don't be forced to sell into a losing market to raise cash.
+
+### market_psychology MP-09
+rule: The Monday effect
+details: From 1953 through 1984 the market gained 919.6 points overall but LOST 1,565 points on Mondays - fears build over the 60 weekend hours when nobody can call a company; by late Monday, investors 'call a company or two and find out that they haven't gone out of business,' which is why stocks rebound the rest of the week.
+example: In 1987 the market was down 483 points on Mondays but up 42 overall; avoid weekend thinking and Monday-morning panic selling.
+
+### market_psychology MP-10
+rule: This is not 1929: structural knowledge kills false analogies
+details: In 1929 only 1% of Americans owned stocks; 66% of workers were in manufacturing and 22% farming, with no social security, unemployment insurance, insured deposits, or two-earner households. Today services are 70% of the workforce, manufacturing 27%, agriculture 3%. 'If we have a depression, it won't be like the last one.'
+example: Lynch's answer to the '1929 all over again' headlines that recur every decade.
+
+### market_psychology MP-11
+rule: Manias at both extremes collapse
+details: Broad adoration is dangerous at any company size: the 'nifty fifty'/'one decision' blue chips of the 1970s fell 50-90% in 1973-74; the small-technology romance of 1982-83 ended with favorites down 60-98%. 'Small may be beautiful, but it's not necessarily profitable.'
+example: The Dow hit 1,050 in 1973 and fell to 578 by December 1974; even buying the Nifty Fifty at 1972's sky-high prices was eventually vindicated - but it took a generation of dead money to get there.
+
+### market_psychology MP-14
+rule: Patience: most of the money is made in years three and four
+details: 'Most of the money I make is in the third or fourth year that I've owned something' - a stock going nowhere for several years ('the EKG of a rock') is a favorable omen if fundamentals are promising. Watched stock never boils; big results take years, not months.
+example: Merck: dead 1972-81 while earnings grew 14%/yr, then up fourfold in five years. Lukens rose sixfold in the fifteenth year; American Greetings a sixbagger in six years.

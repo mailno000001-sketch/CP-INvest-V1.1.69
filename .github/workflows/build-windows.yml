@@ -1,0 +1,437 @@
+name: Build Windows Desktop App (.exe)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build the Windows installer
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v5
+
+      - name: Enable long paths (Windows)
+        run: powershell -NoProfile -Command "Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem' -Name 'LongPathsEnabled' -Value 1"
+
+      - name: Install bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install Node.js 22 (tooling for assemble step)
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Verify version sync (package.json · tauri.conf.json · Cargo.toml · Cargo.lock · release zip)
+        run: bun scripts/version-sync.ts
+
+      - name: Assertion watch (non-null assertion ratchet — may only shrink)
+        run: bun scripts/assertion-watch.ts
+
+      - name: Verify the pinned Tauri CLI is installed
+        run: |
+          set -euo pipefail
+          bunx tauri --version
+
+      - name: Validate tauri.conf.json against the pinned CLI schema
+        run: |
+          set -euo pipefail
+          bunx tauri info >/dev/null
+          echo "tauri.conf.json passes the pinned tauri-cli config-schema validation"
+
+      - name: Generate the Prisma client
+        run: bunx prisma generate
+
+      - name: Point DATABASE_URL at a pristine desktop.db
+        run: echo "DATABASE_URL=file:$(cygpath -m "$PWD")/db/desktop.db" >> "$GITHUB_ENV"
+
+      - name: Create the pristine schema-only database
+        run: |
+          set -euo pipefail
+          mkdir -p db
+          bunx prisma db push --accept-data-loss
+          bun prisma/seed.ts
+          test -f db/desktop.db || { echo "::error::prisma db push did not create db/desktop.db"; exit 1; }
+          ls -la db/
+
+      - name: Build the Next.js app (standalone server, webpack)
+        run: |
+          set -euo pipefail
+          bunx next build --webpack
+          test -f .next/standalone/server.js || { echo "::error::.next/standalone/server.js missing — the build produced no standalone output (check next.config.ts output:standalone)"; exit 1; }
+          echo "standalone build verified: .next/standalone/server.js present ($(du -sh .next/standalone 2>/dev/null | cut -f1))"
+
+      - name: Download portable Node.js (bundled as the app-server sidecar)
+        run: |
+          set -euo pipefail
+          curl -fL -o node.zip https://nodejs.org/dist/v22.14.0/node-v22.14.0-win-x64.zip
+          /c/Windows/System32/tar.exe -xf node.zip
+          test -f node-v22.14.0-win-x64/node.exe || { echo "::error::portable node.exe not found after extract"; exit 1; }
+
+      - name: Assemble the desktop payload (src-tauri/app + sidecar exe)
+        run: |
+          set -euo pipefail
+          node --version
+          DESKTOP_DB="$(cygpath -m "$PWD")/db/desktop.db"
+          NODE_EXE="$(cygpath -m "$PWD")/node-v22.14.0-win-x64/node.exe"
+          echo "DESKTOP_DB=$DESKTOP_DB"
+          echo "NODE_EXE=$NODE_EXE"
+          DESKTOP_DB="$DESKTOP_DB" NODE_EXE="$NODE_EXE" node scripts/assemble-desktop.mjs --check
+          DESKTOP_DB="$DESKTOP_DB" NODE_EXE="$NODE_EXE" node scripts/assemble-desktop.mjs
+
+          echo "== assembled payload (src-tauri/app, maxdepth 2) =="
+          find src-tauri/app -maxdepth 2 | sort | head -30
+          test -f src-tauri/app/server.js || { echo "::error::assemble step finished but src-tauri/app/server.js is missing"; exit 1; }
+          test -d src-tauri/app/.next/static || { echo "::error::assemble step finished but src-tauri/app/.next/static is missing"; exit 1; }
+          test -f src-tauri/app/db/custom.db || { echo "::error::assemble step finished but src-tauri/app/db/custom.db is missing"; exit 1; }
+
+      - name: Verify the assembled desktop payload
+        run: |
+          set -euo pipefail
+          echo "== src-tauri/ =="
+          ls -la src-tauri/ || true
+          echo "== src-tauri/app (top level) =="
+          ls -la src-tauri/app/ 2>/dev/null | head -25 || true
+          echo "== payload tree (find -maxdepth 3) =="
+          find src-tauri/app -maxdepth 3 -type f | sort
+          echo "== payload canaries =="
+          test -f src-tauri/app/server.js             || { echo "::error::src-tauri/app/server.js missing — the assemble step did not produce the standalone payload"; exit 1; }
+          test -d src-tauri/app/.next/static          || { echo "::error::src-tauri/app/.next/static missing — static assets were not assembled"; exit 1; }
+          test -f src-tauri/app/db/custom.db          || { echo "::error::src-tauri/app/db/custom.db missing — the seed database was not assembled"; exit 1; }
+          test -f "src-tauri/binaries/app-server-x86_64-pc-windows-msvc.exe" || { echo "::error::src-tauri/binaries/app-server-x86_64-pc-windows-msvc.exe missing — the Node sidecar was not assembled"; exit 1; }
+          echo "payload verified: $(du -sh src-tauri/app 2>/dev/null | cut -f1) in src-tauri/app/ + sidecar in place."
+          echo "the tauri build step below produces src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/"
+          echo "(a --target build never lands in src-tauri/target/release/... — cargo scopes artifacts under target/<triple>/)"
+
+      - name: Install the Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Cache the Rust build
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Sign updater artifacts (optional)
+        id: updater_signing
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          if [ -n "$TAURI_SIGNING_PRIVATE_KEY" ]; then
+            {
+              echo "TAURI_SIGNING_PRIVATE_KEY<<TAURI_KEY_EOF"
+              echo "$TAURI_SIGNING_PRIVATE_KEY"
+              echo "TAURI_KEY_EOF"
+              echo "TAURI_SIGNING_PRIVATE_KEY_PASSWORD<<TAURI_KEY_EOF"
+              echo "$TAURI_SIGNING_PRIVATE_KEY_PASSWORD"
+              echo "TAURI_KEY_EOF"
+            } >> "$GITHUB_ENV"
+            echo "signed=1" >> "$GITHUB_OUTPUT"
+            echo "Updater signing ENABLED - the installer gets a .sig and (on tags) latest.json."
+          else
+            echo "Updater signing disabled (TAURI_SIGNING_PRIVATE_KEY secret not set) -"
+            echo "plain installer, no update checks. See README §Auto-update for how to enable it."
+          fi
+
+      - name: Preflight the Tauri build (payload canaries + CI config overlay)
+        id: tauri_config
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE"
+          echo "repo root: $(pwd)"
+          echo "== payload anchor (absolute, Windows-native — what build.rs anchors to) =="
+          echo "crate dir: $(cygpath -w "$PWD/src-tauri")"
+          echo "payload:   $(cygpath -w "$PWD/src-tauri/app")"
+          echo "== payload canaries (absolute Windows-native paths + sizes) =="
+          for f in src-tauri/app/server.js src-tauri/app/db/custom.db "src-tauri/binaries/app-server-x86_64-pc-windows-msvc.exe"; do
+            test -f "$f" || { echo "::error::$f missing at the tauri build step (it passed the verify step above — something removed it)"; exit 1; }
+            echo "  OK  $(cygpath -w "$PWD/$f")  ($(stat -c%s "$f") bytes)"
+          done
+          test -d src-tauri/app/.next/static || { echo "::error::src-tauri/app/.next/static missing at the tauri build step"; exit 1; }
+          echo "  OK  $(cygpath -w "$PWD/src-tauri/app/.next/static")  ($(find src-tauri/app/.next/static -type f | wc -l) files)"
+          echo "  OK  $(cygpath -w "$PWD/src-tauri/app")  total $(find src-tauri/app -type f | wc -l) files"
+          echo "== glob preflight (exactly what the Tauri build script will match) =="
+          DESKTOP_DB="$(cygpath -m "$PWD")/db/desktop.db" \
+          NODE_EXE="$(cygpath -m "$PWD")/node-v22.14.0-win-x64/node.exe" \
+            node scripts/assemble-desktop.mjs --check
+          UPDATER_ENDPOINT="https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/latest.json"
+          echo "updater endpoint baked into this build: $UPDATER_ENDPOINT"
+          node -e '
+            const fs = require("fs");
+            const [endpoint, signed] = process.argv.slice(1);
+            const overlay = { plugins: { updater: { endpoints: [endpoint] } } };
+            if (signed === "1") overlay.bundle = { createUpdaterArtifacts: true };
+            fs.writeFileSync("src-tauri/tauri.ci.conf.json", JSON.stringify(overlay, null, 2) + "\n");
+            const json = JSON.stringify(overlay);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, "config_json=" + json + "\n");
+            console.log("wrote src-tauri/tauri.ci.conf.json and the inline --config JSON: " + json);
+          ' "$UPDATER_ENDPOINT" "${{ steps.updater_signing.outputs.signed }}"
+
+      - name: Build the Tauri Windows installer (.exe)
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: src-tauri
+          tauriScript: bunx tauri
+          args: --target x86_64-pc-windows-msvc --bundles nsis --verbose --config '${{ steps.tauri_config.outputs.config_json }}'
+
+      - name: Locate the built NSIS installer (with diagnostics)
+        run: |
+          set -euo pipefail
+          TRIPLE="x86_64-pc-windows-msvc"
+          TRIPLE_DIR="src-tauri/target/$TRIPLE/release/bundle/nsis"
+          HOST_DIR="src-tauri/target/release/bundle/nsis"
+          echo "== expected NSIS output locations =="
+          echo "  with --target $TRIPLE (what this workflow builds with): $TRIPLE_DIR"
+          echo "  host build (no --target):                              $HOST_DIR"
+          NSIS_DIR=""
+          if ls "$TRIPLE_DIR"/*.exe >/dev/null 2>&1; then
+            NSIS_DIR="$TRIPLE_DIR"
+          elif ls "$HOST_DIR"/*.exe >/dev/null 2>&1; then
+            NSIS_DIR="$HOST_DIR"
+            echo "::warning::bundle found in the host-layout $HOST_DIR — expected the --target layout $TRIPLE_DIR"
+          else
+            echo "::error::the tauri build step above exited 0 but produced no NSIS installer (*.exe) under src-tauri/target — the real failure is in that step's log above (cargo/NSIS output); this step only reports the missing bundle."
+            echo "== diagnostics: directories under src-tauri/target (maxdepth 5) =="
+            find src-tauri/target -maxdepth 5 -type d | sort | head -60 || true
+            echo "== diagnostics: every .exe under src-tauri/target =="
+            find src-tauri/target -name '*.exe' | head -20 || true
+            echo "== diagnostics: 'bundle' directories anywhere under src-tauri/target =="
+            find src-tauri/target -type d -name bundle || true
+            exit 1
+          fi
+          echo "NSIS_DIR=$NSIS_DIR" >> "$GITHUB_ENV"
+          echo "== NSIS bundle directory: $NSIS_DIR =="
+          ls -la "$NSIS_DIR"
+
+      - name: Sign the installer (optional — Windows certificate)
+        env:
+          WINDOWS_CERTIFICATE: ${{ secrets.WINDOWS_CERTIFICATE }}
+          WINDOWS_CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "${WINDOWS_CERTIFICATE:-}" ]; then
+            echo "no Windows code-signing certificate configured (secrets.WINDOWS_CERTIFICATE unset) — the installer ships unsigned and SmartScreen will show its warning; see README §Code-signing for certificate procurement."
+            exit 0
+          fi
+          echo "$WINDOWS_CERTIFICATE" | base64 -d > cert.pfx
+          EXE="$(ls "$NSIS_DIR"/*-setup.exe 2>/dev/null | head -n 1 || true)"
+          if [ -z "$EXE" ]; then
+            echo "::error::no *-setup.exe found in $NSIS_DIR to sign"
+            exit 1
+          fi
+          EXE_WIN="$(cygpath -w "$EXE")"
+          echo "signing: $EXE_WIN"
+          powershell -NoProfile -Command "signtool sign /fd SHA256 /td SHA256 /tr http://timestamp.digicert.com /p '$WINDOWS_CERTIFICATE_PASSWORD' cert.pfx '$EXE_WIN'"
+          if [ -f "$EXE.sig" ]; then
+            powershell -NoProfile -Command "signtool sign /fd SHA256 /td SHA256 /tr http://timestamp.digicert.com /p '$WINDOWS_CERTIFICATE_PASSWORD' cert.pfx '$(cygpath -w "$EXE.sig")'"
+          fi
+
+      - name: Smoke test the installed app (silent install, DB seed, server port)
+        run: |
+          set -euo pipefail
+          EXE="$(ls "$NSIS_DIR"/*-setup.exe 2>/dev/null | head -n 1 || true)"
+          if [ -z "$EXE" ]; then
+            echo "::error::no *-setup.exe found under $NSIS_DIR — nothing to smoke test"
+            exit 1
+          fi
+          LA_APPDATA="$(cygpath -u "$APPDATA")"
+          LA_LOCAL="$(cygpath -u "$LOCALAPPDATA")"
+          LA_PF="$(cygpath -u "$PROGRAMFILES")"
+          echo "== smoke test: silent install of $EXE =="
+          powershell -NoProfile -Command "Start-Process -FilePath '$(cygpath -w "$EXE")' -ArgumentList '/S' -Wait"
+          echo "== probing for the installed product exe (per-user default: $LOCALAPPDATA\CP INvest or Program Files) =="
+          PRODUCT_EXE="$(find "$LA_LOCAL" "$LA_PF" -maxdepth 3 -iname "*invest*.exe" ! -iname "*setup*" 2>/dev/null | head -n 1 || true)"
+          if [ -z "$PRODUCT_EXE" ]; then
+            echo "::error::no installed product exe (*invest*.exe) found under $LOCALAPPDATA or $PROGRAMFILES (maxdepth 3) — the silent install did not place the app"
+            exit 1
+          fi
+          echo "product exe: $PRODUCT_EXE"
+          DB_PATH="$LA_APPDATA/com.cpinvest.terminal/custom.db"
+          echo "== launching the app; polling up to 120 s for the app-data DB seed at %APPDATA%\\com.cpinvest.terminal\\custom.db =="
+          powershell -NoProfile -Command "Start-Process -FilePath '$(cygpath -w "$PRODUCT_EXE")'"
+          SMOKE_FAILED=0
+          DB_OK=0
+          DB_DEADLINE=$((SECONDS + 120))
+          while [ $SECONDS -lt $DB_DEADLINE ]; do
+            if [ -f "$DB_PATH" ]; then DB_OK=1; break; fi
+            sleep 2
+          done
+          if [ "$DB_OK" = "1" ]; then
+            echo "OK: app-data DB seeded — %APPDATA%\\com.cpinvest.terminal\\custom.db exists"
+          else
+            echo "::error::app-data DB never appeared at %APPDATA%\\com.cpinvest.terminal\\custom.db within 120 s (the main.rs first-run seed) — the installed app is not booting"
+            SMOKE_FAILED=1
+          fi
+          echo "== polling up to 90 s more for a LISTENING sidecar port in 14200..=14220 on 127.0.0.1 =="
+          PORT_OK=0
+          PORT_DEADLINE=$((SECONDS + 90))
+          while [ $SECONDS -lt $PORT_DEADLINE ]; do
+            if powershell -NoProfile -Command 'if (Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue | Where-Object { $_.LocalAddress -eq "127.0.0.1" -and $_.LocalPort -ge 14200 -and $_.LocalPort -le 14220 }) { exit 0 } else { exit 1 }'; then
+              PORT_OK=1
+              break
+            fi
+            sleep 2
+          done
+          if [ "$PORT_OK" = "1" ]; then
+            echo "OK: the app-server sidecar is LISTENING on 127.0.0.1 in 14200..=14220"
+          else
+            echo "::error::no LISTENING port in 14200..=14220 on 127.0.0.1 within 90 s — the app-server sidecar never came up"
+            SMOKE_FAILED=1
+          fi
+          echo "== capturing a desktop screenshot =="
+          powershell -NoProfile -Command 'Add-Type -AssemblyName System.Drawing; Add-Type -AssemblyName System.Windows.Forms; $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $bmp = New-Object System.Drawing.Bitmap($b.Width, $b.Height); $g = [System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen(0, 0, 0, 0, $bmp.Size); $bmp.Save("smoke-screenshot.png", [System.Drawing.Imaging.ImageFormat]::Png); $g.Dispose(); $bmp.Dispose()' || true
+          taskkill //F //IM "CP INvest.exe" || true
+          taskkill //F //IM "app-server-x86_64-pc-windows-msvc.exe" || true
+          UNINSTALLER="$(dirname "$PRODUCT_EXE")/uninstall.exe"
+          if [ ! -f "$UNINSTALLER" ]; then UNINSTALLER="$LA_LOCAL/CP INvest/uninstall.exe"; fi
+          if [ ! -f "$UNINSTALLER" ]; then UNINSTALLER="$LA_PF/CP INvest/uninstall.exe"; fi
+          if [ -f "$UNINSTALLER" ]; then
+            echo "== running the uninstaller silently: $UNINSTALLER /S =="
+            "$UNINSTALLER" /S || true
+          else
+            echo "::warning::no uninstall.exe found next to the product exe — skipping the silent uninstall"
+          fi
+          if [ "$SMOKE_FAILED" = "1" ]; then
+            echo "::error::installer smoke test FAILED — green build, dead app"
+            exit 1
+          fi
+          echo "installer smoke test passed"
+
+      - name: Upload the installer smoke screenshot
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: InstallerSmokeScreenshot
+          path: smoke-screenshot.png
+          if-no-files-found: warn
+
+      - name: Upload the installer artifact
+        uses: actions/upload-artifact@v5
+        with:
+          name: CP-Invest-Terminal-Windows
+          path: ${{ env.NSIS_DIR }}/*.exe
+          if-no-files-found: error
+
+      - name: Generate latest.json (optional)
+        if: startsWith(github.ref, 'refs/tags/v') && steps.updater_signing.outputs.signed == '1'
+        run: |
+          set -euo pipefail
+          EXE="$(ls "$NSIS_DIR"/*-setup.exe | head -n 1)"
+          SIG="$EXE.sig"
+          if [ ! -f "$SIG" ]; then
+            echo "::error::Updater signature not found at $SIG - did the build sign the installer?"
+            exit 1
+          fi
+          TAG="${GITHUB_REF_NAME}"
+          VERSION="${TAG#v}"
+          EXE_NAME="$(basename "$EXE" | sed 's/ /%20/g')"
+          URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${EXE_NAME}"
+          PUB_DATE="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          node -e '
+            const fs = require("fs");
+            const [sigPath, url, version, pubDate] = process.argv.slice(1);
+            const signature = fs.readFileSync(sigPath, "utf8").trim();
+            const conf = JSON.parse(fs.readFileSync("src-tauri/tauri.conf.json", "utf8"));
+            if (conf.version !== version) {
+              console.warn(
+                `::warning::tag version ${version} != tauri.conf.json version ${conf.version} - the updater compares the remote version to the app version, keep them in sync (bump tauri.conf.json + Cargo.toml before tagging).`
+              );
+            }
+            const latest = {
+              version: version,
+              notes: `CP INvest ${version} - see the GitHub release page for details.`,
+              pub_date: pubDate,
+              platforms: {
+                "windows-x86_64": { signature: signature, url: url },
+              },
+            };
+            fs.writeFileSync("latest.json", JSON.stringify(latest, null, 2));
+            console.log("latest.json written for version", version, "->", url);
+          ' "$SIG" "$URL" "$VERSION" "$PUB_DATE"
+
+      - name: Build the release zip (tag + main builds)
+        if: startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+        run: |
+          set -euo pipefail
+          bun scripts/build-release-zip.ts
+          ls -la public/
+
+      - name: Publish a GitHub Release (tag builds only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ${{ env.NSIS_DIR }}/*.exe
+            public/CP INvest V*.zip
+            public/CP INvest V*.zip.sha256
+          generate_release_notes: true
+
+      - name: Publish the rolling installer Release (non-tag builds — exe + zip always directly downloadable)
+        if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          VERSION="$(node -p "require('./package.json').version")"
+          TAG="latest-build"
+          EXE_SRC="$(ls "$NSIS_DIR"/*-setup.exe | head -n 1)"
+          mkdir -p release-assets
+          EXE_OUT="release-assets/CP INvest V${VERSION} Windows Setup.exe"
+          cp "$EXE_SRC" "$EXE_OUT"
+          if compgen -G "public/CP INvest V*.zip" >/dev/null; then
+            cp public/CP\ INvest\ V*.zip public/CP\ INvest\ V*.zip.sha256 release-assets/ 2>/dev/null || true
+          fi
+          ls -la release-assets/
+          NOTES="$(printf 'CP INvest v%s rolling build (every push to main) — the online installer.\n\n- `CP INvest V%s Windows Setup.exe` — the NSIS installer (WebView2 via downloadBootstrapper)\n- `CP INvest V%s.zip` — the source release zip + `.sha256` checksum\n\nBuilt from commit %s. Tag builds land on the versioned Releases page instead — this one always carries the newest main-branch exe.' "$VERSION" "$VERSION" "$VERSION" "$GITHUB_SHA")"
+          if gh release view "$TAG" --json name >/dev/null 2>&1; then
+            echo "rolling release $TAG exists — replacing its assets"
+            gh release edit "$TAG" --target "$GITHUB_SHA" --notes "$NOTES"
+          else
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "CP INvest — latest main-branch build" --notes "$NOTES" --prerelease
+          fi
+          gh release upload "$TAG" release-assets/* --clobber
+          REPO_URL="https://github.com/${GITHUB_REPOSITORY}"
+          ENC() { echo "$1" | sed 's/ /%20/g'; }
+          {
+            echo "## CP INvest v${VERSION} — rolling build downloads (no hunting required)"
+            echo ""
+            echo "| Asset | Link |"
+            echo "|---|---|"
+            echo "| Windows installer (.exe, online) | [CP INvest V${VERSION} Windows Setup.exe](${REPO_URL}/releases/download/latest-build/$(ENC "CP INvest V${VERSION} Windows Setup.exe")) |"
+            if compgen -G "public/CP INvest V*.zip" >/dev/null; then
+              echo "| Release zip (source) | [CP INvest V${VERSION}.zip](${REPO_URL}/releases/download/latest-build/$(ENC "CP INvest V${VERSION}.zip")) |"
+              echo "| Checksum | [CP INvest V${VERSION}.zip.sha256](${REPO_URL}/releases/download/latest-build/$(ENC "CP INvest V${VERSION}.zip.sha256")) |"
+            fi
+            echo ""
+            echo "Rolling release: [latest-build](${REPO_URL}/releases/tags/latest-build) (prerelease — never shadows the versioned releases) · all releases: [Releases](${REPO_URL}/releases)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Attach latest.json to the Release (optional)
+        if: startsWith(github.ref, 'refs/tags/v') && steps.updater_signing.outputs.signed == '1'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: latest.json

@@ -1,0 +1,14 @@
+{
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "CP INvest — Stock Research Terminal"
+      }
+    ]
+  },
+  "bundle": {
+    "externalBin": [],
+    "resources": []
+  }
+}

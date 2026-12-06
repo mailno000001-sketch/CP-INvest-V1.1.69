@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0e11">
+<title>CP INvest — Android Terminal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: #0a0e11;
+    color: #d7e2e8;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px calc(24px + env(safe-area-inset-bottom));
+  }
+  .wrap { width: 100%; max-width: 520px; }
+  header { margin: 8px 0 20px; }
+  .brand {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #5eead4;
+  }
+  .brand small { color: #7a8b95; font-weight: 400; font-size: 13px; letter-spacing: 0.06em; }
+  h1 { font-size: 19px; font-weight: 600; color: #eef4f7; margin: 4px 0 6px; }
+  .sub { color: #8fa0aa; font-size: 13.5px; }
+  .card {
+    background: #10161b;
+    border: 1px solid #1d2830;
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 14px;
+  }
+  label { display: block; font-size: 12.5px; font-weight: 600; color: #aebfc9; letter-spacing: 0.02em; margin-bottom: 8px; }
+  .row { display: flex; gap: 10px; }
+  input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    background: #0a0e11;
+    border: 1px solid #24313a;
+    border-radius: 8px;
+    color: #eef4f7;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 15px;
+    padding: 12px 12px;
+    outline: none;
+  }
+  input[type="text"]:focus { border-color: #14b8a6; }
+  button {
+    appearance: none;
+    border: none;
+    border-radius: 8px;
+    background: #14b8a6;
+    color: #04211d;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 12px 18px;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  button:active { background: #2dd4bf; }
+  .hint { color: #7a8b95; font-size: 12.5px; margin-top: 10px; }
+  .err { color: #fca5a5; font-size: 13px; margin-top: 10px; display: none; }
+  .err.show { display: block; }
+  .recent { margin-top: 14px; }
+  .recent-title { font-size: 12px; font-weight: 600; color: #8fa0aa; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 8px; }
+  .recent-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    background: #10161b;
+    border: 1px solid #1d2830;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px;
+    color: #d7e2e8;
+    text-align: left;
+    min-height: 44px;
+  }
+  .recent-item:active { border-color: #14b8a6; }
+  .recent-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .forget { background: none; border: none; color: #7a8b95; font-size: 12px; padding: 6px; min-height: 32px; border-radius: 6px; }
+  .forget:active { color: #fca5a5; }
+  .help { margin-top: 20px; color: #8fa0aa; font-size: 13px; }
+  .help h2 { font-size: 12px; font-weight: 600; color: #aebfc9; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 8px; }
+  .help ol { margin: 8px 0 0 18px; }
+  .help li { margin-bottom: 6px; }
+  .help code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    background: #10161b;
+    border: 1px solid #1d2830;
+    border-radius: 5px;
+    padding: 1px 6px;
+    color: #5eead4;
+  }
+  .note { margin-top: 14px; color: #7a8b95; font-size: 12.5px; border-top: 1px solid #1d2830; padding-top: 12px; }
+  footer { margin-top: auto; padding-top: 24px; color: #55656f; font-size: 11.5px; letter-spacing: 0.05em; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">CP INvest <small>/ android terminal</small></div>
+    <h1>Connect to your CP INvest server</h1>
+    <p class="sub">The full research terminal runs as the CP INvest server on your own machine. This app opens it full screen.</p>
+  </header>
+
+  <div class="card">
+    <label for="addr">Server address</label>
+    <div class="row">
+      <input id="addr" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="192.168.1.20:3000" aria-label="Server address">
+      <button id="go" type="button">Connect</button>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+    <p class="hint">On the same Wi-Fi network as the server. The server console prints the exact address and port.</p>
+  </div>
+
+  <div class="recent" id="recent" hidden>
+    <div class="recent-title">Recent servers</div>
+    <div id="recentList"></div>
+  </div>
+
+  <section class="help">
+    <h2>Start a server</h2>
+    <ol>
+      <li>On your computer, unzip the CP INvest release zip.</li>
+      <li>Create the database with <code>bun run db:push</code>, then build with <code>bun run build</code>.</li>
+      <li>Start it with <code>bun run start</code> — it prints an address like <code>http://192.168.1.20:3000</code>.</li>
+      <li>Type that address above and connect.</li>
+    </ol>
+    <p class="note">The desktop terminal app keeps its own server on 127.0.0.1 and is not reachable from this device; pair with a server started from the release zip or your own host instead. Screens under 768 px wide open the app's phone-friendly money views.</p>
+  </section>
+
+  <footer>CP INvest · data stays on your machine</footer>
+</div>
+<script>
+(function () {
+  var KEY = "cpinvest.servers.v1";
+  var MAX = 5;
+
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || []; }
+    catch (e) { return []; }
+  }
+  function save(list) {
+    try { localStorage.setItem(KEY, JSON.stringify(list.slice(0, MAX))); } catch (e) {}
+  }
+  function hostValid(h) {
+    if (/^\[[0-9a-fA-F:.]+\]$/.test(h)) return true;
+    return /^[a-zA-Z0-9](?:[a-zA-Z0-9.-]*[a-zA-Z0-9])?$/.test(h);
+  }
+  function normalize(raw) {
+    var v = (raw || "").trim();
+    if (!v) return null;
+    if (!/^https?:\/\//i.test(v)) v = "http://" + v;
+    try {
+      var u = new URL(v);
+      if (!u.hostname || !hostValid(u.hostname)) return null;
+      return u.origin + "/";
+    } catch (e) {
+      return null;
+    }
+  }
+  function connect(url) {
+    var list = load().filter(function (x) { return x !== url; });
+    list.unshift(url);
+    save(list);
+    window.location.href = url;
+  }
+
+  var input = document.getElementById("addr");
+  var err = document.getElementById("err");
+  var recent = document.getElementById("recent");
+  var recentList = document.getElementById("recentList");
+
+  function render() {
+    var list = load();
+    recent.hidden = list.length === 0;
+    recentList.textContent = "";
+    list.forEach(function (url) {
+      var item = document.createElement("button");
+      item.type = "button";
+      item.className = "recent-item";
+      var span = document.createElement("span");
+      span.textContent = url;
+      item.appendChild(span);
+      var forget = document.createElement("button");
+      forget.type = "button";
+      forget.className = "forget";
+      forget.textContent = "Remove";
+      forget.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        save(load().filter(function (x) { return x !== url; }));
+        render();
+      });
+      item.appendChild(forget);
+      item.addEventListener("click", function () {
+        connect(url);
+      });
+      recentList.appendChild(item);
+    });
+  }
+
+  function submit() {
+    var url = normalize(input.value);
+    err.classList.remove("show");
+    if (!url) {
+      err.textContent = "That does not look like a server address. Try something like 192.168.1.20:3000.";
+      err.classList.add("show");
+      return;
+    }
+    connect(url);
+  }
+
+  document.getElementById("go").addEventListener("click", submit);
+  input.addEventListener("keydown", function (ev) {
+    if (ev.key === "Enter") submit();
+  });
+
+  var list = load();
+  if (list.length > 0) input.value = list[0];
+  render();
+  input.focus();
+})();
+</script>
+</body>
+</html>

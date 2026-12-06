@@ -1,0 +1,1981 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model LiveStock {
+  ticker      String    @unique
+  sid         String?
+  name        String
+  type        String    @default("stock")
+  sector      String?
+  yahooSymbol String?
+  exchange    String?
+  price       Float?
+  marketCapCr Float?
+  pe          Float?
+  week52High  Float?
+  week52Low   Float?
+  volume      BigInt?
+  feed        String?
+  bseCode     String?
+  lastYahooAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([sector])
+  @@index([type])
+  @@index([feed])
+}
+
+model Company {
+  id              String          @id @default(cuid())
+  ticker          String          @unique
+  name            String
+  exchanges       String
+  sector          String
+  industry        String
+  companyType     String
+  listingYear     Int?
+  marketCapCr     Float?
+  price           Float?
+  currency        String          @default("INR")
+  description     String
+  businessOverview String
+  moatNotes       String
+  managementNotes String
+  riskNotes       String
+  moatScore       Int?
+
+  guidanceDirection String?
+  guidanceSummary   String?
+  guidanceGrowthPct Float?
+
+  nextResultsDate     DateTime?
+  transcriptSummary   String?
+  transcriptTone      String?
+  lastAuditor         String?
+  auditorChangedRecent Boolean  @default(false)
+
+  w52High         Float?
+  w52Low          Float?
+
+  dataProvenance  Json?
+  financials      FinancialYear[]
+  orders          CompanyOrder[]
+  orderBookYears  OrderBookYear[]
+  holdings        Holding[]
+
+  @@index([sector])
+  @@index([industry])
+}
+
+model FinancialYear {
+  id                  String   @id @default(cuid())
+  companyId           String
+  company             Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  fiscalYear          String
+  year                Int
+  reportingDate       String?
+
+  revenue             Float?
+  ebitda              Float?
+  ebit                Float?
+  otherIncome         Float?
+  exceptionalItems    Float?
+  interestExpense     Float?
+  tax                 Float?
+  pat                 Float?
+  eps                 Float?
+
+  cfo                 Float?
+  capex               Float?
+  fcf                 Float?
+
+  equity              Float?
+  totalDebt           Float?
+  cash                Float?
+  shares              Float?
+  receivables         Float?
+  inventory           Float?
+  goodwill            Float?
+
+  currentAssets       Float?
+  currentLiabilities  Float?
+  totalAssets         Float?
+  grossProfit         Float?
+
+  researchSpend       Float?
+
+  promoterHolding     Float?
+  promoterPledge      Float?
+  dividendPerShare    Float?
+
+  promoterRemunerationCr Float?
+  kmpTotalPayCr       Float?
+
+  auditor             String?
+  auditorQualification String?
+  relatedPartyShare   Float?
+  sourceRef           String?
+
+  histPe              Float?
+  histPb              Float?
+
+  nimPct                Float?
+  gnpaPct               Float?
+  nnpaPct               Float?
+  creditCostPct         Float?
+  crarPct               Float?
+  casaPct               Float?
+  provisionCoveragePct  Float?
+  loanBook              Float?
+  deposits              Float?
+  costOfFundsPct        Float?
+  employeeCostPct       Float?
+  clientTopPct          Float?
+
+  depreciation          Float?
+  fixedAssets           Float?
+  grossBlock            Float?
+  accumulatedDepreciation Float?
+  totalLiabilities      Float?
+  otherCostPct          Float?
+  materialCostPct       Float?
+  manufacturingCostPct  Float?
+  tradePayables         Float?
+  shortTermDebt         Float?
+  longTermDebt          Float?
+
+  cwip                  Float?
+
+  @@unique([companyId, fiscalYear])
+  @@index([companyId, year])
+}
+
+model CompanyOrder {
+  id                 String  @id @default(cuid())
+  companyId          String
+  company            Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  announcedOn        String
+  orderValueCr       Float
+  customer           String
+  customerType       String
+  orderType          String
+  executionMonths    Int?
+  expectedCompletion String?
+  source             String
+  sourceRef          String?
+  note               String?
+  flaggedEstimate    Boolean @default(false)
+
+  @@index([companyId, announcedOn])
+}
+
+model OrderBookYear {
+  id            String  @id @default(cuid())
+  companyId     String
+  company       Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  year          Int
+  fiscalYear    String
+  orderBookCr   Float?
+  orderIntakeCr Float?
+  source        String
+
+  @@unique([companyId, year])
+}
+
+model Portfolio {
+  id        String    @id @default(cuid())
+  name      String    @unique
+  type      String
+  note      String?
+  createdAt DateTime  @default(now())
+  holdings  Holding[]
+}
+
+model Holding {
+  id            String         @id @default(cuid())
+  portfolioId   String
+  portfolio     Portfolio      @relation(fields: [portfolioId], references: [id], onDelete: Cascade)
+  companyId     String
+  company       Company        @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  allocationPct Float
+  purchasePrice Float
+  purchaseDate  String?
+  quantity      Float?
+  thesis        String
+  createdAt     DateTime       @default(now())
+
+  archivedAt    DateTime?
+  reviews       ThesisReview[]
+  lots          TradeLot[]
+  sales         SaleRecord[]
+}
+
+model ThesisReview {
+  id          String   @id @default(cuid())
+  holdingId   String
+  holding     Holding  @relation(fields: [holdingId], references: [id], onDelete: Cascade)
+  date        String
+  status      String
+  notes       String?
+  factorsJson String
+}
+
+model ResearchResult {
+  ticker          String   @unique
+  name            String
+  exchange        String
+  sector          String?
+  depth           String   @default("snapshot")
+  status          String   @default("ok")
+
+  price           Float?
+  marketCapCr     Float?
+  pe              Float?
+  divYieldPct     Float?
+  week52PosPct    Float?
+  changePct       Float?
+
+  prevDayPrice    Float?
+  prevDayPe       Float?
+  prevDayMarketCapCr Float?
+  prevDayVerdict  String?
+
+  verdict         String?
+  score           Int?
+
+  flagsJson       String?
+  needsDeepRefresh Boolean @default(false)
+  lastCheckedAt   DateTime?
+  lastChangedAt   DateTime?
+  lastDeepImportAt DateTime?
+
+  deepJson        String?
+  deepComputedAt  DateTime?
+
+  @@index([depth])
+  @@index([needsDeepRefresh])
+  @@index([sector])
+}
+
+model ResearchDay {
+  dateKey          String   @unique
+  startedAt        DateTime
+  finishedAt       DateTime?
+  status           String
+  companiesChecked Int      @default(0)
+  companiesChanged Int      @default(0)
+  newCompanies     Int      @default(0)
+  earningsShifts   Int      @default(0)
+  deepReimportsQueued Int   @default(0)
+  verdictChanges   Int      @default(0)
+  firstRun         Boolean  @default(false)
+  reportJson       String?
+  lastError        String?
+
+  @@index([startedAt])
+}
+
+model WatchlistItem {
+  id        String   @id @default(cuid())
+  ticker    String   @unique
+  name      String
+  note      String?
+  addedAt   DateTime @default(now())
+  kind      String   @default("STOCK")
+}
+
+model VerificationLog {
+  id          String   @id @default(cuid())
+  entityKind  String
+  entityKey   String
+  field       String?
+  verdict     String
+  reason      String?
+  valuesJson  String?
+  createdAt   DateTime @default(now())
+
+  @@index([entityKind, createdAt])
+  @@index([verdict, createdAt])
+}
+
+model PaperAccount {
+  id              String   @id @default(cuid())
+  startingCashInr Float
+  createdAt       DateTime @default(now())
+  resetAt         DateTime @default(now())
+}
+
+model PaperOrder {
+  id        String   @id @default(cuid())
+  ticker    String
+  side      String
+  qty       Float
+  priceInr  Float
+  feeInr    Float   @default(0)
+  dateKey   String
+  note      String?
+  createdAt DateTime @default(now())
+
+  @@index([ticker])
+  @@index([dateKey])
+}
+
+model ProblemLog {
+  id          String    @id @default(cuid())
+  kind        String
+  where       String
+  detail      String?
+  severity    String    @default("warn")
+  status      String    @default("open")
+  fixedBy     String?
+  fixedAt     DateTime?
+  metaJson    String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([kind, createdAt])
+  @@index([status, createdAt])
+}
+
+model HealAction {
+  id          String   @id @default(cuid())
+  category    String
+  routine     String
+  problem     String?
+  action      String
+  detailJson  String?
+  rowsAffected Int     @default(0)
+  outcome     String   @default("ok")
+  note        String?
+  createdAt   DateTime @default(now())
+
+  @@index([category, createdAt])
+  @@index([routine, createdAt])
+}
+
+model FundProjection {
+  id          String   @id @default(cuid())
+  fundId      String   @unique
+  schemeName  String
+  json        String
+  computedAt  DateTime @updatedAt
+}
+
+model Announcement {
+  id          String   @id @default(cuid())
+  ticker      String
+  companyName String
+  dateKey     String
+  occurredAt  DateTime
+  category    String
+  title       String
+  snippet     String?
+  url         String?
+  source      String
+  sourceRef   String?
+  createdAt   DateTime @default(now())
+
+  @@unique([ticker, dateKey, category, title])
+  @@index([dateKey, occurredAt])
+  @@index([ticker, occurredAt])
+}
+
+model OrderWin {
+  id              String    @id @default(cuid())
+  ticker          String?
+  companyName     String
+  dateKey         String
+  occurredAt      DateTime
+  valueCr         Float?
+  clientName      String?
+  title           String
+  snippet         String?
+  url             String?
+  source          String
+  sector          String?
+  marketCapCr     Float?
+  valueToMcapPct  Float?
+  executionMonths Float?
+  dueDateKey      String?
+
+  completedAt          DateTime?
+  completionNote       String?
+  completionSourceUrl  String?
+
+  importedAt       DateTime  @default(now())
+
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@unique([companyName, dateKey, title])
+  @@index([dateKey])
+  @@index([ticker, dateKey])
+  @@index([dueDateKey])
+  @@index([completedAt])
+}
+
+model SastTrade {
+  id          String   @id @default(cuid())
+  ticker      String?
+  companyName String
+  person      String
+  role        String
+  type        String
+  valueCr     Float?
+  sharesLakh  Float?
+  dateKey     String
+  occurredAt  DateTime
+  title       String
+  sourceUrl   String?
+  source      String
+  sector      String?
+  marketCapCr Float?
+  createdAt   DateTime @default(now())
+
+  @@unique([companyName, dateKey, person, type, title])
+  @@index([occurredAt])
+  @@index([ticker])
+  @@index([dateKey])
+}
+
+model CorporateActionRow {
+  id          String   @id @default(cuid())
+  ticker      String?
+  companyName String
+  kind        String
+  dateKey     String
+  occurredAt  DateTime
+  valueCr     Float?
+  ratio       String?
+
+  recordDateKey    String?
+  exDateKey        String?
+  finalSizeCr      Float?
+  finalPriceRupees Float?
+  tenderedPct      Float?
+  title       String
+  snippet     String?
+  sourceUrl   String?
+  source      String
+  sector      String?
+  marketCapCr Float?
+  createdAt   DateTime @default(now())
+
+  @@unique([companyName, dateKey, title])
+  @@index([occurredAt])
+  @@index([ticker])
+  @@index([dateKey])
+}
+
+model AlertEvent {
+  id        String    @id @default(cuid())
+  key       String
+  ticker    String
+  severity  String
+  title     String
+  detail    String
+  dateKey   String
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@unique([key, dateKey])
+  @@index([dateKey])
+  @@index([ticker])
+}
+
+model ScoreSnapshotRow {
+  id              String   @id @default(cuid())
+  ticker          String
+  dateKey         String
+  iiScore         Float?
+  qualityScore    Float?
+  compounderScore Float?
+  verdict         String?
+  ltis            Float?
+  mukherjeaScore    Float?
+  lynchScore        Float?
+  greenblattScore   Float?
+  mastersConsensus  Float?
+  createdAt       DateTime @default(now())
+
+  @@unique([ticker, dateKey])
+  @@index([dateKey])
+  @@index([ticker])
+}
+
+model FundStyleSnapshot {
+  id          String   @id @default(cuid())
+  fundId      String
+  asOfKey     String
+  managerName String?
+  category    String?
+  styleJson   String   @default("{}")
+  createdAt   DateTime @default(now())
+
+  @@unique([fundId, asOfKey])
+  @@index([fundId])
+}
+
+model ScoreChangelog {
+  id         String   @id @default(cuid())
+  ticker     String
+  dateKey    String
+  scoreKind  String
+  fromScore  Float
+  toScore    Float
+  reasonJson String   @default("{}")
+  createdAt  DateTime @default(now())
+
+  @@index([ticker, dateKey])
+  @@index([ticker])
+}
+
+model WeightLearnLog {
+  id          String   @id @default(cuid())
+  fromVersion Int
+  toVersion   Int
+  changesJson String   @default("[]")
+  summary     String
+  trigger     String   @default("manual")
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model IpoEvent {
+  id                String   @id @default(cuid())
+  companyName       String
+  ticker            String?
+  status            String   @default("announced")
+
+  announcedDateKey  String?
+  openDateKey       String?
+  closeDateKey      String?
+  listingDateKey    String?
+  allotmentDateKey  String?
+
+  issueSizeCr       Float?
+  freshIssueCr      Float?
+  priceBandLow      Float?
+  priceBandHigh     Float?
+  lotSize           Int?
+  subscriptionX     Float?
+  gmpRs             Float?
+  listingGainPct    Float?
+  listingClose      Float?
+  cutoffPrice       Float?
+
+  ipoScore          Float?
+  category          String?
+  sector            String?
+  exchange          String?
+  notes             String?
+
+  source            String
+  sourceUrl         String?
+  deepQueued        Boolean  @default(false)
+  lastSweptAt       DateTime @default(now())
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@unique([companyName, listingDateKey])
+  @@index([status])
+  @@index([openDateKey])
+  @@index([ticker])
+  @@index([listingDateKey])
+}
+
+model FundUniverseChange {
+  id        String   @id @default(cuid())
+  dateKey   String
+  change    String
+  schemeName String
+  amfiCode  String?
+  createdAt DateTime @default(now())
+
+  @@unique([dateKey, change, schemeName])
+  @@index([dateKey])
+}
+
+model MutualFund {
+  id                String   @id @default(cuid())
+  schemeName        String
+  amfiCode          String?
+  fundHouse         String?
+  category          String?
+  tier              String   @default("listed")
+  nav               Float?
+  navDate           String?
+  aumCr             Float?
+  expenseRatioPct   Float?
+
+  portfolioTurnoverPct Float?
+
+  return1yPct       Float?
+  return3yCagrPct   Float?
+  return5yCagrPct   Float?
+  returnSiP5yXirrPct Float?
+  riskLevel         String?
+  fundManager       String?
+  inceptionDateKey  String?
+
+  exitLoadNote      String?
+  benchmarkLabel    String?
+  termsSourceUrl    String?
+  termsUpdatedAt    DateTime?
+
+  fundScore         Float?
+  analysisJson      String?
+  analysisAt        DateTime?
+
+  source            String
+  lastSweptAt       DateTime @default(now())
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  holdings          FundHolding[]
+  navPoints         FundNavPoint[]
+  holdingsChecks    FundHoldingsCheck[]
+
+  @@unique([amfiCode])
+  @@index([category])
+  @@index([tier])
+  @@index([fundHouse])
+  @@index([schemeName])
+}
+
+model FundHolding {
+  id          String   @id @default(cuid())
+  fundId      String
+  fund        MutualFund @relation(fields: [fundId], references: [id], onDelete: Cascade)
+  stockName   String
+  ticker      String?
+  weightPct   Float
+  asOfKey     String?
+  createdAt   DateTime @default(now())
+
+  @@unique([fundId, stockName])
+  @@index([ticker])
+}
+
+model FundNavPoint {
+  id        String   @id @default(cuid())
+  fundId    String
+  fund      MutualFund @relation(fields: [fundId], references: [id], onDelete: Cascade)
+  dateKey   String
+  nav       Float
+  source    String   @default("tracked")
+  createdAt DateTime @default(now())
+
+  @@unique([fundId, dateKey])
+  @@index([dateKey])
+}
+
+model StockPricePoint {
+  id        String   @id @default(cuid())
+  ticker    String
+  dateKey   String
+  close     Float
+  volume    BigInt?
+
+  adjustedClose Float?
+
+  open      Float?
+  high      Float?
+  low       Float?
+  source    String   @default("tracked")
+  createdAt DateTime @default(now())
+
+  @@unique([ticker, dateKey])
+  @@index([dateKey])
+  @@index([source])
+}
+
+model DividendEvent {
+  id        String   @id @default(cuid())
+  ticker    String
+  exDateKey String
+  amount    Float
+  source    String   @default("yahoo-chart")
+  createdAt DateTime @default(now())
+
+  @@unique([ticker, exDateKey, amount])
+  @@index([ticker])
+  @@index([exDateKey])
+}
+
+model QuarterlyResult {
+  id           String   @id @default(cuid())
+  ticker       String
+  fy           Int
+  quarter      Int
+  periodLabel  String
+  periodEndKey String
+  revenueCr    Float?
+  patCr        Float?
+  opmPct       Float?
+  eps          Float?
+
+  announcementDate DateTime?
+  source       String   @default("screener")
+  createdAt    DateTime @default(now())
+
+  @@unique([ticker, periodEndKey])
+  @@index([ticker])
+  @@index([periodEndKey])
+}
+
+model QuarterlyBalanceSheetRow {
+  id                    String   @id @default(cuid())
+  ticker                String
+  fy                    Int
+  quarter               Int
+  periodLabel           String
+  periodEndKey          String
+
+  shareCapitalCr        Float?
+  reservesCr            Float?
+  borrowingsCr          Float?
+  otherLiabilitiesCr    Float?
+  totalLiabilitiesCr    Float?
+  fixedAssetsCr         Float?
+  cwipCr                Float?
+  investmentsCr         Float?
+  otherAssetsCr         Float?
+  totalAssetsCr         Float?
+
+  cashFromOpsCr         Float?
+  cashFromInvestingCr   Float?
+  cashFromFinancingCr   Float?
+  netCashFlowCr         Float?
+  freeCashFlowCr        Float?
+  source                String   @default("screener")
+  createdAt             DateTime @default(now())
+
+  @@unique([ticker, periodEndKey])
+  @@index([ticker])
+  @@index([periodEndKey])
+}
+
+model MarketFlowDay {
+  dateKey     String  @id
+  fiiNetCr    Float?
+  diiNetCr    Float?
+  fiiIdxFutCr Float?
+  fiiIdxOptCr Float?
+  fiiStkFutCr Float?
+  fiiStkOptCr Float?
+  niftyClose  Float?
+  niftyChangePct Float?
+  updatedAt   DateTime @updatedAt
+}
+
+model MarketIndicatorPoint {
+  id        String   @id @default(cuid())
+  name      String
+  dateKey   String
+  value     Float
+  source    String   @default("tradingeconomics")
+  createdAt DateTime @default(now())
+
+  @@unique([name, dateKey])
+  @@index([name])
+}
+
+model TradingHoliday {
+  id        Int      @id @default(autoincrement())
+  dateKey   String   @unique
+  occasion  String
+  year      Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([year])
+}
+
+model AnalystEstimateSnapshot {
+  id                   String   @id @default(cuid())
+  ticker               String
+  dateKey              String
+  targetMeanPrice      Float?
+  targetHighPrice      Float?
+  targetLowPrice       Float?
+  numAnalysts          Int?
+  recommendationKey    String?
+  recommendationMean   Float?
+  epsCurrentYear       Float?
+  epsNextYear          Float?
+  growthNextYearPct    Float?
+  revenueCurrentYearCr Float?
+
+  epsCurrentQuarter    Float?
+  epsNextQuarter       Float?
+
+  epsYear2             Float?
+  epsYear3             Float?
+  growthYear2Pct       Float?
+  revenueNextYearCr    Float?
+  epsUp7d              Int?
+  epsDown7d            Int?
+  epsUp30d             Int?
+  epsDown30d           Int?
+
+  recStrongBuy         Int?
+  recBuy               Int?
+  recHold              Int?
+  recSell              Int?
+  recStrongSell        Int?
+  createdAt            DateTime @default(now())
+
+  @@unique([ticker, dateKey])
+  @@index([ticker])
+  @@index([dateKey])
+}
+
+model SurveillanceFlag {
+  id            String   @id @default(cuid())
+  ticker        String
+  framework     String
+  stage         String
+  direction     String @default("LONG")
+  effectiveDate String?
+  source        String   @default("web")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([ticker, framework, stage, direction])
+  @@index([ticker])
+  @@index([framework])
+}
+
+model SurveillanceFlagHistory {
+  id           String   @id @default(cuid())
+  ticker       String
+  framework    String
+  stage        String
+  direction    String @default("LONG")
+  firstSeenKey String
+  lastSeenKey  String
+  timesSeen    Int     @default(1)
+  source       String   @default("web")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([ticker, framework, stage, direction])
+  @@index([ticker])
+  @@index([lastSeenKey])
+}
+
+model DeepResearchRow {
+  ticker        String   @id
+  companyName   String
+  researchJson  String
+  sourceUrls    String
+  generatedAt   DateTime
+  refreshedAt   DateTime @default(now())
+  lastDeltaAt   DateTime?
+  lastNoChangeAt DateTime?
+  deltaCount    Int      @default(0)
+  createdAt     DateTime @default(now())
+
+  @@index([generatedAt])
+}
+
+model DataSourceFlag {
+  id            String    @id @default(cuid())
+  entityKind    String
+  entityKey     String
+  entityName    String?
+  sourceId      String
+  fieldsJson    String
+  missingJson   String?
+  complete      Boolean   @default(false)
+  sourceUrl     String?
+  lastValueHash String?
+  lastServedAt  DateTime
+  lastFailedAt  DateTime?
+  failCount     Int       @default(0)
+  evictions     Int       @default(0)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@unique([entityKind, entityKey, sourceId])
+  @@index([entityKind, complete])
+  @@index([sourceId])
+  @@index([entityKey])
+}
+
+model AppSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model ImprovementSuggestion {
+  id           String   @id @default(cuid())
+  area         String
+  key          String
+  title        String
+  detail       String
+  impact       String
+  effort       String
+  status       String
+  evidenceJson String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([area, key])
+  @@index([status, updatedAt])
+  @@index([area])
+}
+
+model DailyDigest {
+  id          String   @id @default(cuid())
+  digestDate  String
+  summaryJson String
+  createdAt   DateTime @default(now())
+
+  @@unique([digestDate])
+}
+
+model PeerBenchmarkSnapshot {
+  id                String   @id @default(cuid())
+  companyId         String
+  ticker            String
+  sector            String
+  weekKey           String
+  overallPercentile Int?
+  metricsJson       String
+  peerCount         Int
+  createdAt         DateTime @default(now())
+
+  @@unique([companyId, weekKey])
+  @@index([ticker])
+  @@index([weekKey])
+}
+
+model PredictionSnapshot {
+  id                 String   @id @default(cuid())
+  ticker             String
+  createdAt          DateTime @default(now())
+  dateKey            String
+  priceAtPrediction  Float?
+  horizonMonths      Int      @default(12)
+  basePct            Float?
+  bearPct            Float?
+  bullPct            Float?
+  confidence         String
+  method             String   @default("forward-prediction")
+  driversJson        String   @default("{}")
+
+  @@unique([ticker, dateKey, method])
+  @@index([ticker])
+  @@index([createdAt])
+}
+
+model DecisionJournalEntry {
+  id                   String    @id @default(cuid())
+  ticker               String
+  action               String
+  dateKey              String
+  qty                  Float?
+  price                Float?
+  conviction           Int
+  thesisNote           String
+
+  predictionMethod     String?
+  predictionDateKey    String?
+  predictionBasePct    Float?
+  predictionConfidence String?
+
+  outcomeGrade         String    @default("PENDING")
+  outcomeNote          String?
+  reviewedAt           DateTime?
+  createdAt            DateTime  @default(now())
+
+  @@index([ticker])
+  @@index([dateKey])
+}
+
+model ShareholdingSnapshot {
+  id                String   @id @default(cuid())
+  ticker            String
+  quarterLabel      String
+  promoterPct       Float?
+  fiiPct            Float?
+  diiPct            Float?
+
+  mutualFundsPct    Float?
+  govtPct           Float?
+  publicPct         Float?
+  pledgePct         Float?
+  shareholdersCount Int?
+  sourceUrl         String?
+  capturedAt        DateTime @default(now())
+
+  @@unique([ticker, quarterLabel])
+  @@index([ticker])
+}
+
+model CreditRatingSnapshot {
+  id          String    @id @default(cuid())
+  ticker      String
+  agency      String
+  rating      String
+  action      String
+  ratingDate  DateTime?
+  note        String?
+  sourceUrl   String?
+  createdAt   DateTime  @default(now())
+
+  @@index([ticker])
+  @@index([createdAt])
+}
+
+model SentimentSnapshot {
+  id         String   @id @default(cuid())
+  ticker     String
+  asOfDate   DateTime @default(now())
+  dateKey    String
+  scorePct   Float
+  label      String
+  driversJson String  @default("[]")
+  itemCount  Int      @default(0)
+  createdAt  DateTime @default(now())
+
+  @@unique([ticker, dateKey])
+  @@index([ticker])
+}
+
+model EarningsDate {
+  id           String   @id @default(cuid())
+  ticker       String
+  expectedDate DateTime
+  quarterLabel String?
+  confirmed    Boolean  @default(false)
+  source       String   @default("ai-research")
+  createdAt    DateTime @default(now())
+
+  @@index([ticker])
+  @@index([expectedDate])
+}
+
+model LenderMetricSnapshot {
+  id                   String   @id @default(cuid())
+  ticker               String
+  quarterLabel         String
+  nimPct               Float?
+  casaPct              Float?
+  crarPct              Float?
+  provisionCoveragePct Float?
+  costOfFundsPct       Float?
+  creditCostPct        Float?
+  loanBookCr           Float?
+  aumCr                Float?
+  depositCr            Float?
+  embeddedValueCr      Float?
+  vnbMarginPct         Float?
+  combinedRatioPct     Float?
+  solvencyRatioPct     Float?
+  sourceUrl            String?
+  capturedAt           DateTime @default(now())
+
+  @@unique([ticker, quarterLabel])
+  @@index([ticker])
+}
+
+model MonteCarloOutcome {
+  id            String   @id @default(cuid())
+  ticker        String
+  asOfKey       String
+  horizonMonths Int      @default(12)
+  baseAnnualPct Float
+  p10AnnualPct  Float?
+  p50AnnualPct  Float?
+  p90AnnualPct  Float?
+  lossProbPct   Float?
+  prob15Pct     Float?
+  prob25Pct     Float?
+  prob43Pct     Float?
+  paths         Int      @default(10000)
+  method        String   @default("student-t-block")
+  createdAt     DateTime @default(now())
+
+  @@unique([ticker, asOfKey, horizonMonths])
+  @@index([asOfKey])
+  @@index([ticker])
+}
+
+model SectorValuationYear {
+  id        String   @id @default(cuid())
+  sector    String
+  fy        Int
+  medianPe  Float?
+  medianPb  Float?
+  companies Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@unique([sector, fy])
+  @@index([fy])
+}
+
+model PITUniverseRow {
+  id          String   @id @default(cuid())
+  asOfKey     String
+  ticker      String
+  companyName String
+  sector      String?
+  listed      Boolean  @default(true)
+  price       Float?
+  marketCapCr Float?
+  consensus   Int?
+  createdAt   DateTime @default(now())
+
+  @@unique([asOfKey, ticker])
+  @@index([asOfKey])
+  @@index([ticker])
+}
+
+model FundScenarioOutcome {
+  id             String   @id @default(cuid())
+  fundKey        String
+  asOfKey        String
+  horizonYears   Int
+  mode           String
+  p10FinalPct    Float?
+  p50FinalPct    Float?
+  p90FinalPct    Float?
+  successProbPct Float?
+  method         String   @default("regime-mc")
+  createdAt      DateTime @default(now())
+
+  @@unique([fundKey, asOfKey, horizonYears, mode])
+  @@index([fundKey])
+}
+
+model PortfolioOutcomeSnapshot {
+  id                String   @id @default(cuid())
+  portfolioId       String
+  asOfKey           String
+  horizonYears      Int
+  p10CagrPct        Float?
+  p50CagrPct        Float?
+  p90CagrPct        Float?
+  goalProbPct       Float?
+  goalProbWithSipPct Float?
+  goalTargetCr      Float?
+  method            String   @default("copula-mc")
+  createdAt         DateTime @default(now())
+
+  @@unique([portfolioId, asOfKey, horizonYears])
+  @@index([portfolioId])
+}
+
+model SegmentResult {
+  id           String   @id @default(cuid())
+  ticker       String
+  periodEndKey String
+  fy           Int
+  quarter      Int
+  segmentName  String
+  revenueCr    Float?
+  patCr        Float?
+  opmPct       Float?
+  sourceUrl    String?
+  source       String   @default("trendlyne")
+  createdAt    DateTime @default(now())
+
+  @@unique([ticker, periodEndKey, segmentName])
+  @@index([ticker])
+  @@index([periodEndKey])
+}
+
+model IndexMembershipRow {
+  id           String   @id @default(cuid())
+  asOfKey      String
+  indexName    String
+  ticker       String
+  isMember     Boolean  @default(true)
+  freeFloatPct Float?
+  sourceUrl    String?
+  createdAt    DateTime @default(now())
+
+  @@unique([asOfKey, indexName, ticker])
+  @@index([indexName])
+  @@index([ticker])
+}
+
+model BulkBlockDeal {
+  id          String   @id @default(cuid())
+  dateKey     String
+  dealType    String
+  ticker      String?
+  companyName String
+  buyerName   String?
+  sellerName  String?
+  quantity    BigInt?
+  priceRupees Float?
+  valueCr     Float?
+  sourceUrl   String?
+  source      String
+  createdAt   DateTime @default(now())
+
+  @@unique([dateKey, companyName, dealType, buyerName, sellerName, priceRupees, quantity])
+  @@index([dateKey])
+  @@index([ticker])
+}
+
+model RatingActionRow {
+  id            String   @id @default(cuid())
+  ticker        String
+  agency        String
+  action        String
+  rating        String
+  outlook       String?
+  dateKey       String
+  sourceUrl     String?
+  rationale     String?
+  rationaleUrl  String?
+  createdAt     DateTime @default(now())
+
+  @@unique([ticker, agency, dateKey, rating, action])
+  @@index([ticker])
+  @@index([dateKey])
+}
+
+model CapexProject {
+  id                   String   @id @default(cuid())
+  ticker               String
+  name                 String
+  capacity             Float?
+  capacityUnit         String?
+  capexCr              Float?
+  status               String   @default("ANNOUNCED")
+  announcedDateKey     String?
+  commissioningDateKey String?
+  sourceUrl            String?
+  createdAt            DateTime @default(now())
+
+  @@unique([ticker, name])
+  @@index([ticker])
+}
+
+model SubsidiaryFinancial {
+  id             String   @id @default(cuid())
+  parentTicker   String
+  subsidiaryName String
+  ownershipPct   Float?
+  fy             Int
+  revenueCr      Float?
+  patCr          Float?
+  netWorthCr     Float?
+  sourceUrl      String?
+  createdAt      DateTime @default(now())
+
+  @@unique([parentTicker, subsidiaryName, fy])
+  @@index([parentTicker])
+}
+
+model GoalProfile {
+  id                String   @id @default(cuid())
+  isActive          Boolean  @default(true)
+  label             String   @default("Sankalp")
+  startCapital      Float
+  startYearKey      String?
+  monthlySip        Float
+  stepUpPct         Float    @default(10)
+  horizonYears      Int
+  targetCorpus      Float
+  assumedCagrPct    Float
+  volPct            Float    @default(20)
+  sleeveCorePct     Float    @default(50)
+  sleeveSatellitePct Float   @default(50)
+
+  cashNow           Float    @default(0)
+
+  taxSlabPct        Float    @default(30)
+  constitutionJson  String   @default("{}")
+  note              String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@index([isActive])
+}
+
+model GoalProfileLog {
+  id           String   @id @default(cuid())
+  profileId    String
+  field        String
+  oldValue     String?
+  newValue     String
+  reason       String?
+  createdAt    DateTime @default(now())
+
+  @@index([profileId, createdAt])
+}
+
+model GoalSnapshot {
+  id                String   @id @default(cuid())
+  asOfKey           String
+  corpus            Float?
+  investedToDate    Float?
+  xirrOverallPct    Float?
+  xirr1yPct         Float?
+  xirr3yPct         Float?
+  requiredPacePct   Float
+  pathPercentile    Float?
+  pGoalPct          Float?
+  pRung1Pct         Float?
+  pRung2Pct         Float?
+  pRung3Pct         Float?
+  pRung4Pct         Float?
+  pRung5Pct         Float?
+  yearsToRung1      Float?
+  phase             String
+  contributionShare Float?
+  growthShare       Float?
+
+  triCagr3yPct      Float?
+
+  xirrExcess3yPct   Float?
+
+  triCagrOverallPct Float?
+
+  xirrExcessOverallPct Float?
+  alertFlagsJson    String   @default("[]")
+  createdAt         DateTime @default(now())
+
+  @@unique([asOfKey])
+}
+
+model BenchmarkRow {
+  id        String   @id @default(cuid())
+  symbol    String
+  dateKey   String
+  close     Float
+  isTri     Boolean  @default(true)
+  source    String   @default("niftybees-adjclose-proxy")
+  createdAt DateTime @default(now())
+
+  @@unique([symbol, dateKey])
+  @@index([symbol])
+  @@index([dateKey])
+}
+
+model MarketBreadthRow {
+  id              String   @id @default(cuid())
+  asOfKey         String
+  universeCount   Int
+  advancing       Int
+  declining       Int
+  pctAbove50Dma   Float?
+  pctAbove200Dma  Float?
+  newHighs52w     Int
+  newLows52w      Int
+  compositePct    Int
+  zone            String
+  source          String   @default("stored-prices")
+  createdAt       DateTime @default(now())
+
+  @@unique([asOfKey])
+  @@index([asOfKey])
+}
+
+model DeliveryStatRow {
+  id            String   @id @default(cuid())
+  ticker        String
+  dateKey       String
+  deliveryPct   Float?
+  deliveryQty   BigInt?
+  totalTradedQty BigInt?
+  avgPrice      Float?
+  source        String   @default("nse-bhavcopy")
+  createdAt     DateTime @default(now())
+
+  @@unique([ticker, dateKey])
+  @@index([dateKey])
+  @@index([ticker])
+}
+
+model BhavcopyArchiveRow {
+  id             String   @id @default(cuid())
+  symbol         String
+  series         String
+  dateKey        String
+  isin           String?
+  prevClose      Float?
+  open           Float?
+  high           Float?
+  low            Float?
+  close          Float?
+  lastPrice      Float?
+  avgPrice       Float?
+  totalTradedQty BigInt?
+  totalTradedValue Float?
+  totalTrades    BigInt?
+  deliverableQty BigInt?
+  deliveryPct    Float?
+  source         String   @default("nse-bhavcopy-archive")
+  createdAt      DateTime @default(now())
+
+  @@unique([symbol, series, dateKey])
+  @@index([dateKey])
+  @@index([symbol])
+  @@index([series])
+}
+
+model FdaRecallRow {
+  id                 String   @id @default(cuid())
+  recallNumber       String   @unique
+  recallingFirm      String
+  brandName          String?
+  genericName        String?
+  city               String?
+  state              String?
+  country            String?
+  productDescription String?
+  reasonForRecall    String?
+  classification     String?
+  status             String?
+  reportDateKey      String?
+  source             String   @default("openfda-json")
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @default(now()) @updatedAt
+
+  @@index([reportDateKey])
+  @@index([recallingFirm])
+}
+
+model FdaApprovalRow {
+  id                String   @id @default(cuid())
+  applicationNumber String   @unique
+  drugName          String?
+  applicantName     String?
+  approvalDateKey   String?
+  approvalType      String?
+  dosageForm        String?
+  note              String?
+  source            String   @default("drugsfda-json")
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @default(now()) @updatedAt
+
+  @@index([approvalDateKey])
+  @@index([applicantName])
+}
+
+model FnoBanRow {
+  id        String   @id @default(cuid())
+  dateKey   String
+  symbol    String
+  createdAt DateTime @default(now())
+
+  @@unique([symbol, dateKey])
+  @@index([dateKey])
+}
+
+model FoBhavcopyRow {
+  id               String   @id @default(cuid())
+  symbol           String
+  instrument       String
+  expiryDateKey    String
+  strikePrice      Float?
+  optionType       String?
+  openPrice        Float?
+  highPrice        Float?
+  lowPrice         Float?
+  closePrice       Float?
+  settlePrice      Float?
+  openInterest     BigInt?
+  changeInOi       BigInt?
+  contractValue    Float?
+  lotSize          Int?
+  openInterestValue Float?
+  dateKey          String
+  source           String   @default("nse-fo-bhavcopy")
+  createdAt        DateTime @default(now())
+
+  @@unique([symbol, instrument, expiryDateKey, strikePrice, optionType, dateKey])
+  @@index([dateKey])
+  @@index([symbol])
+  @@index([instrument])
+  @@index([expiryDateKey])
+}
+
+model SlbBhavcopyRow {
+  id               String   @id @default(cuid())
+  symbol           String
+  lendableQty      BigInt?
+  borrowedQty      BigInt?
+  demandQty        BigInt?
+  lendingFeePct   Float?
+  dateKey          String
+  source           String   @default("nse-slb-bhavcopy")
+  createdAt        DateTime @default(now())
+
+  @@unique([symbol, dateKey])
+  @@index([dateKey])
+  @@index([symbol])
+}
+
+model MonthlyDiaryRow {
+  id            String   @id @default(cuid())
+  monthKey      String
+  generatedAtKey String
+  reviewJson    String
+  goalJson      String
+  evidenceJson  String
+  challengeJson String
+  createdAt     DateTime @default(now())
+
+  @@unique([monthKey])
+}
+
+model QuarterlyEstimateRow {
+  id          String   @id @default(cuid())
+  quarterKey  String
+  capturedAtKey String
+  weightsJson String
+  biasJson    String
+  note        String
+  createdAt   DateTime @default(now())
+
+  @@unique([quarterKey])
+}
+
+model BrainCallRow {
+  id              String   @id @default(cuid())
+  kind            String
+  symbol          String
+  displayName     String
+  action          String
+  dateKey         String
+  sleeve          String
+  weightPct       Float?
+  amountRs        Float?
+  expectedCagrPct Float?
+  intervalLowPct  Float?
+  intervalHighPct Float?
+  riskNote        String?
+  taxNote         String?
+  reasoningJson   String
+  outcome6mPct    Float?
+  outcome12mPct   Float?
+  outcome24mPct   Float?
+  excess6mPct     Float?
+  excess12mPct    Float?
+  excess24mPct    Float?
+  excessBenchSymbol String?
+  gradedAtKey     String?
+  createdAt       DateTime @default(now())
+
+  @@unique([kind, symbol, dateKey])
+  @@index([dateKey])
+  @@index([kind])
+}
+
+model FundManagerEvent {
+  id               String   @id @default(cuid())
+  fundId           String
+  schemeName       String
+  managerName      String
+  eventType        String
+  effectiveDateKey String
+  roleNote         String?
+  sourceName       String
+  sourceUrl        String?
+  note             String?
+  createdAt        DateTime @default(now())
+
+  @@unique([fundId, managerName, effectiveDateKey, eventType])
+  @@index([fundId])
+  @@index([effectiveDateKey])
+}
+
+model IndexRebalanceEvent {
+  id               String   @id @default(cuid())
+  indexName        String
+  symbol           String
+  companyName      String?
+  eventName        String
+  effectiveDateKey String
+  priorDateKey     String
+  sourceNote       String
+  createdAt        DateTime @default(now())
+
+  @@unique([indexName, symbol, effectiveDateKey, eventName])
+  @@index([indexName])
+  @@index([effectiveDateKey])
+}
+
+model ConcallTranscript {
+  id              String   @id @default(cuid())
+  ticker          String
+  companyId       String?
+  quarterLabel    String
+  heldOnKey       String?
+  sourceName      String
+  sourceUrl       String?
+  summary         String
+  toneNote        String?
+  rawLengthChars  Int?
+  verified        Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@unique([ticker, quarterLabel, sourceName])
+  @@index([ticker])
+  @@index([heldOnKey])
+}
+
+model RegulatorDataPoint {
+  id          String   @id @default(cuid())
+  regulator   String
+  metricKey   String
+  periodLabel String
+  value       Float
+  unit        String
+  sourceUrl   String?
+  sourceName  String
+  note        String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([regulator, metricKey, periodLabel])
+  @@index([regulator, metricKey])
+  @@index([periodLabel])
+}
+
+model FpiSectorFlowDay {
+  id            String   @id @default(cuid())
+  dateKey       String
+  sector        String
+  equityNetCr   Float?
+  aucEquityCr   Float?
+  aucPrevCr     Float?
+  sourceUrl     String?
+  source        String   @default("nsdl-fpi-fortnightly")
+  fetchedAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([dateKey, sector])
+  @@index([dateKey])
+  @@index([sector])
+}
+
+model FundHoldingsCheck {
+  id              String   @id @default(cuid())
+  fundId          String
+  fund            MutualFund @relation(fields: [fundId], references: [id], onDelete: Cascade)
+  checkedAt       DateTime @default(now())
+  sourceName      String
+  sourceUrl       String?
+  holdingsAsOfKey String?
+  holdingsCountA  Int?
+  holdingsCountB  Int?
+  weightMatchedPct Float?
+  verdict         String
+  note            String?
+
+  @@index([fundId, checkedAt])
+}
+
+model GoogleTrendRow {
+  id         String   @id @default(cuid())
+  dateKey    String
+  rank       Int
+  query      String
+  score      Int?
+  fetchedAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([dateKey, rank])
+  @@index([dateKey])
+}
+
+model ShortInterestRow {
+  id             String   @id @default(cuid())
+  dateKey        String
+  symbol         String
+  shortQty       BigInt
+  shortValueCr   Float?
+  pctOfEquity    Float?
+  sourceUrl      String?
+  fetchedAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@unique([dateKey, symbol])
+  @@index([dateKey])
+  @@index([symbol])
+}
+
+model SignalRecord {
+  id             String          @id @default(cuid())
+  kind           String
+  strategy       String
+  ticker         String
+  generatedAtKey String
+  createdAt      DateTime        @default(now())
+  evidenceHash   String
+  verdict        String
+  entryP         Float?
+  stopP          Float?
+  targetP        Float?
+  confidence     String?
+  regimeLabel    String?
+  evidenceJson   String
+  outcomes       SignalOutcome[]
+
+  contractResult      String?
+  contractBars        Int?
+  contractRMultiple   Float?
+  contractGradedAtKey String?
+
+  @@unique([kind, ticker, generatedAtKey, evidenceHash])
+  @@index([kind, generatedAtKey])
+  @@index([ticker])
+  @@index([createdAt])
+}
+
+model SignalOutcome {
+  id             String        @id @default(cuid())
+  signalId       String
+  signal         SignalRecord  @relation(fields: [signalId], references: [id], onDelete: Cascade)
+  windowKey      Int
+  mfePct         Float?
+  maePct         Float?
+  realizedPct    Float?
+  excessVsTriPct Float?
+  gradedAtKey    String
+  note           String?
+
+  @@unique([signalId, windowKey])
+  @@index([windowKey])
+}
+
+model TradeLot {
+  id        String        @id @default(cuid())
+  holdingId String
+  holding   Holding       @relation(fields: [holdingId], references: [id], onDelete: Cascade)
+  qty       Float
+  price     Float
+  feesInr   Float
+  dateKey   String
+  createdAt DateTime      @default(now())
+  sales     SaleRecord[]
+
+  @@index([holdingId])
+}
+
+model SaleRecord {
+  id             String     @id @default(cuid())
+  holdingId      String
+  holding        Holding    @relation(fields: [holdingId], references: [id], onDelete: Cascade)
+  lotId          String?
+  lot            TradeLot?  @relation(fields: [lotId], references: [id])
+  qty            Float
+  price          Float
+  feesInr        Float
+  realizedPnlInr Float
+  taxLabel       String
+  dateKey        String
+  createdAt      DateTime   @default(now())
+
+  @@index([holdingId])
+  @@index([dateKey])
+}
+
+model FundPosition {
+  id          String       @id @default(cuid())
+  amfiCode    String       @unique
+  schemeName  String
+  note        String?
+  archivedAt  DateTime?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  lots        FundLot[]
+  sales       FundSale[]
+
+  @@index([archivedAt])
+}
+
+model FundLot {
+  id         String       @id @default(cuid())
+  positionId String
+  position   FundPosition @relation(fields: [positionId], references: [id], onDelete: Cascade)
+  units      Float
+  navRs      Float
+  feesInr    Float
+  dateKey    String
+  createdAt  DateTime     @default(now())
+  sales      FundSale[]
+
+  @@index([positionId])
+}
+
+model FundSale {
+  id             String       @id @default(cuid())
+  positionId     String
+  position       FundPosition @relation(fields: [positionId], references: [id], onDelete: Cascade)
+  lotId          String?
+  lot            FundLot?     @relation(fields: [lotId], references: [id])
+  units          Float
+  navRs          Float
+  feesInr        Float
+  realizedPnlInr Float
+  taxLabel       String
+  dateKey        String
+  createdAt      DateTime     @default(now())
+
+  @@index([positionId])
+  @@index([dateKey])
+}
+
+model SectorIndexPoint {
+  id            String   @id @default(cuid())
+  indexKey      String
+  indexName     String
+  dateKey       String
+  open          Float?
+  high          Float?
+  low           Float?
+  close         Float
+  volume        BigInt?
+  turnoverCrore Float?
+  source        String   @default("nse-ind-close-all")
+  createdAt     DateTime @default(now())
+
+  @@unique([indexKey, dateKey])
+  @@index([dateKey])
+  @@index([indexKey])
+}
+
+model ParticipantOiRow {
+  id             String   @id @default(cuid())
+  dateKey        String
+  clientType     String
+  indexFutLong   Int?
+  indexFutShort  Int?
+  indexOptLong   Int?
+  indexOptShort  Int?
+  stockFutLong   Int?
+  stockFutShort  Int?
+  stockOptLong   Int?
+  stockOptShort  Int?
+  source         String   @default("nse-participant-oi")
+  createdAt      DateTime @default(now())
+
+  @@unique([dateKey, clientType])
+  @@index([dateKey])
+}
+
+model LegalProceedingRow {
+  id          String   @id @default(cuid())
+  ticker      String
+  body        String
+  stage       String
+  caseNumber  String?
+  dateKey     String
+  summary     String
+  summaryKey  String
+  partyName   String
+  sourceUrl   String?
+  sourceName  String   @default("ibbi.gov.in")
+  note        String?
+  createdAt   DateTime @default(now())
+
+  @@unique([ticker, body, dateKey, summaryKey])
+  @@index([ticker])
+  @@index([dateKey])
+  @@index([body])
+}
+
+model MfDividendEvent {
+  id               String   @id @default(cuid())
+  amfiCode         String
+  schemeName       String?
+  exDateKey        String
+  dividendPerUnit Float
+  faceValue        Float?
+  idcwPct          Float?
+  sourceUrl        String?
+  sourceName       String   @default("amfi")
+  note             String?
+  createdAt        DateTime @default(now())
+
+  @@unique([amfiCode, exDateKey, dividendPerUnit])
+  @@index([amfiCode])
+  @@index([exDateKey])
+}
+
+model SebiOrderRow {
+  id            String   @id @default(cuid())
+  ticker        String
+  orderNo       String?
+  dateKey       String
+  category      String
+  summary       String
+  summaryKey    String
+  partyName     String
+  orderUrl      String?
+  sourceName    String   @default("sebi.gov.in")
+  note          String?
+  createdAt     DateTime @default(now())
+
+  @@unique([ticker, dateKey, summaryKey])
+  @@index([ticker])
+  @@index([dateKey])
+  @@index([category])
+}
+
+model BseBhavcopyRow {
+  id               String   @id @default(cuid())
+  scripCode        String
+  series           String
+  dateKey          String
+  isin             String?
+  ticker           String?
+  securityName     String?
+  prevClose        Float?
+  open             Float?
+  high             Float?
+  low              Float?
+  close            Float?
+  lastPrice        Float?
+  totalTradedQty   BigInt?
+  totalTradedValue Float?
+  totalTrades      BigInt?
+  source           String   @default("bse-bhavcopy-udiff")
+  createdAt        DateTime @default(now())
+
+  @@unique([scripCode, series, dateKey])
+  @@index([dateKey])
+  @@index([scripCode])
+  @@index([series])
+  @@index([isin])
+  @@index([ticker])
+}
+
+model BseDeliveryRow {
+  id             String   @id @default(cuid())
+  scripCode      String
+  dateKey        String
+  scripName      String?
+  deliveryQty    BigInt?
+  deliveryVal    Float?
+  daysVolume     BigInt?
+  daysTurnover   Float?
+  deliveryPct    Float?
+  source         String   @default("bse-gross-deliverables")
+  createdAt      DateTime @default(now())
+
+  @@unique([scripCode, dateKey])
+  @@index([dateKey])
+  @@index([scripCode])
+}

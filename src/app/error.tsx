@@ -1,0 +1,69 @@
+"use client";
+
+import { useEffect } from "react";
+import { reportViewError } from "@/lib/report-view-error";
+
+export default function AppError({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
+
+  useEffect(() => {
+    console.error("[app-error] view render failed:", error);
+    reportViewError(error, "route-error-boundary");
+  }, [error]);
+
+  return (
+    <main
+      role="alert"
+      className="flex min-h-[60vh] items-center justify-center bg-term-bg px-6 py-10"
+    >
+      <section className="w-full max-w-lg rounded-lg border border-term-border bg-term-surface p-6">
+        <header className="mb-4 flex items-center gap-2">
+          <span
+            aria-hidden
+            className="inline-block h-2.5 w-2.5 shrink-0 rounded-full border border-destructive/60 bg-destructive"
+          />
+          <h1 className="font-mono text-13 font-semibold tracking-wide text-term-fg">
+            VIEW ERROR — CP INvest terminal
+          </h1>
+        </header>
+        <p className="text-14 leading-relaxed text-term-subtle">
+          Something broke in this view. No data was touched. The engines keep running.
+        </p>
+        {error.digest ? (
+          <p className="mt-3 font-mono text-12 leading-relaxed text-term-faint">
+            Error digest: <span className="tabular-nums text-term-subtle">{error.digest}</span>
+          </p>
+        ) : null}
+        {error.message ? (
+          <p className="mt-2 font-mono text-12 leading-relaxed text-term-faint">
+            {error.message.slice(0, 300)}
+          </p>
+        ) : null}
+        <p className="mt-3 font-mono text-12 leading-relaxed text-term-faint">
+          This error was written to the launch log (Settings → Health → Launch &amp; error log —
+          it also records every launch failure, with the folder path).
+        </p>
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={() => {
+
+              reset();
+            }}
+            className="inline-flex h-10 min-w-44 items-center justify-center rounded-md border border-term-border bg-term-inset px-4 font-mono text-13 font-medium text-term-fg transition-colors hover:border-teal-600 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            Reload view
+          </button>
+          <span className="text-12 leading-relaxed text-term-faint">
+            Reload re-renders this view from the server — the terminal itself never stopped.
+          </span>
+        </div>
+      </section>
+    </main>
+  );
+}

@@ -1,0 +1,126 @@
+=== SAURABH MUKHERJEA NEW KB INVENTORY ===
+
+## 1_core_screening_rules
+origin.CCP-ORIGIN: Origin of the Coffee Can Portfolio || Robert Kirby of Capital Group (US$1.4+ trillion AUM) coined the term in a 1984 note. His client's husband bought every stock Kirby recommended in US$5,000 lots 
+step_1_universe.RULE-UNIVERSE: Investable universe filter || Of the ~5,000 listed companies in India, consider only companies with market capitalization above Rs 100 crore (~1,500 companies qualify). Below this size, reli
+step_2a_non_financial_filters.RULE-SCREEN-NONFIN: CCP twin filters for non-financial companies || Revenue growth of at least 10 per cent EVERY SINGLE YEAR for 10 consecutive years AND pre-tax Return on Capital Employed (ROCE) of at least 15 per cent EVERY SI
+step_2b_financial_filters.RULE-SCREEN-FIN: CCP filters for financial services companies (banks/NBFCs) || ROE of at least 15 per cent every year AND loan book growth of at least 15 per cent every year, for 10 consecutive years.
+step_3_construction.RULE-CONSTRUCT: Portfolio construction mechanics || Invest an EQUAL amount (e.g., Rs 100) in every qualifying stock. The portfolio kicks off on 1 July (CCI) / 30 June (UB) of the year after the 10-year screen com
+step_4_holding.RULE-HOLD: Ten-year no-churn holding rule || Once constructed, leave the portfolio completely untouched for 10 years - no selling, no annual rebalancing, no changes regardless of short-term performance.
+market_cap_definitions.RULE-MKTCAP: Market-cap classification (as used in CCI) || Small-cap: market cap below Rs 3,000 crore. Mid-cap: Rs 3,000-20,000 crore. Large-cap: above Rs 20,000 crore (123 such companies in July 2017). (Some practition
+ccp_sector_orientation.RULE-THEMES: CCP portfolio themes by design
+three_traits_of_ccp_franchises.RULE-3TRAITS: Three characteristics common to CCP franchises || (a) Obsessive focus on the core franchise instead of short-term gambles outside it; (b) relentless deepening of competitive moats; (c) sensible capital allocati
+first_among_equals.RULE-FAE: First among equals (companies featuring repeatedly in CCPs) || Companies featuring 4+ times in the past ten CCP iterations (2000-15). Only 14 companies qualified; after excluding 6 whose metrics slid (PNB, HDFC Ltd, Dewan H
+greatness_definition.RULE-GREATNESS: Definition of a great company || Greatness = the ability to sustain superior financial performance for a long period of time (a decade). A decade in India accommodates both up- and down-cycles 
+
+## 2_key_formulas
+FORMULA-ROCE: Return on Capital Employed (ROCE)
+FORMULA-COST-OF-CAPITAL: Cost of capital in India (the 15 per cent hurdle)
+FORMULA-WACC: Weighted Average Cost of Capital (WACC)
+FORMULA-ROE: Return on Equity (ROE) - for banks/lenders
+FORMULA-EARNINGS-GROWTH-DRIVERS: Drivers of earnings growth (Munger's rule)
+FORMULA-COMPOUNDING: Power of compounding at 26 per cent
+FORMULA-DEBT-FUND-RETURN: Debt mutual fund return
+FORMULA-INFLATION-GOALS: Inflation adjustment of goals
+FORMULA-BLENDED-RETURN: Blended portfolio expected return
+FORMULA-PATIENCE-PREMIUM: Patience premium
+FORMULA-QUALITY-PREMIUM: Quality premium
+FORMULA-LOSS-AVERSION: Loss aversion break-even (Benartzi & Thaler, 1995)
+FORMULA-PROBABILITY: Probability of positive equity returns vs holding period (normal distribution)
+FORMULA-TWO-STOCK-COMPOUNDING: Two-stock compounding example (why losers become irrelevant)
+FORMULA-CHURN-COST: Cost of churn
+FORMULA-EXPENSE-DRAG: Compounding drag of expense ratios
+FORMULA-DOWNSIDE-RECOVERY: Downside recovery mathematics
+FORMULA-RENTAL-YIELD: Rental yield (real estate)
+FORMULA-REAL-ESTATE-OPPORTUNITY-COST: Absolute vs compounded real estate returns
+FORMULA-PE-DELAY-DRAG: Project-delay drag on real estate IRR
+FORMULA-DCF-GORDON: DCF (Gordon growth) valuation and fair P/E
+FORMULA-PEG: PEG ratio (and its flaw)
+FORMULA-WORKING-CAPITAL-DAYS: Working capital days
+FORMULA-EBITDA-MARGIN: EBITDA margin
+FORMULA-CFO-EBITDA: CFO/EBITDA - the author's favourite forensic accounting ratio
+FORMULA-BANK-CAPITAL: Bank capital adequacy rule of thumb
+FORMULA-RISK-ADJUSTED: Risk-adjusted excess return (CCP back-test metric)
+FORMULA-POST-TAX-DEBT: Post-tax debt returns: debt funds vs fixed deposits
+FORMULA-STOCK-RETURN-DECOMPOSITION: Share price return decomposition
+
+## 3_investment_strategies
+portfolio_level_strategies.STRAT-CCP: The Coffee Can Portfolio (core strategy)
+portfolio_level_strategies.STRAT-THREE-PILLAR: Three-pillar equity strategy (from Ambit's approach, CCI Foreword)
+portfolio_level_strategies.STRAT-ETF-LARGECAP: Use ETFs/index funds for large-cap exposure
+portfolio_level_strategies.STRAT-DIRECT-PLANS: Buy mutual funds only via Direct Plans
+portfolio_level_strategies.STRAT-FEE-ONLY-ADVISER: Hire fee-only advisers, not commission-earning distributors
+portfolio_level_strategies.STRAT-SMART-BETA: Smart Beta funds (passive funds with brains)
+portfolio_level_strategies.STRAT-SMALLCAP-PRO: Small-cap exposure ONLY through professional fund managers
+portfolio_level_strategies.STRAT-GOOD-CLEAN: Good & Clean framework (for small/mid-cap investing)
+portfolio_level_strategies.STRAT-COMMERCIAL-REIT: If real estate exposure is wanted: commercial via REITs, never residential
+portfolio_level_strategies.STRAT-BONDS-DIVERSIFY: Use bonds (not real estate/gold) to diversify equity
+portfolio_level_strategies.STRAT-GROWTH-VS-DIVIDEND: Growth option for accumulators; dividend/redemption for cash-flow needs
+portfolio_level_strategies.STRAT-TAX-HOLD-1YR: Hold equity investments more than one year for tax-free gains
+stock_selection_strategies.STRAT-B2C-SMALL-TICKET: Prefer B2C, small-ticket, repeat-purchase businesses
+stock_selection_strategies.STRAT-BUFFETT-CRITERIA: Warren Buffett's four buy criteria (quoted in CCI Ch2)
+stock_selection_strategies.STRAT-AKASH-PRAKASH: Hold-quality philosophy (Akash Prakash, Amansa Capital)
+stock_selection_strategies.STRAT-GOLIATH-ATTACK: Buy strong franchises when a giant attacks them
+stock_selection_strategies.STRAT-PRICING-POWER-TEST: Test pricing power: does the firm hold price when input costs fall?
+stock_selection_strategies.STRAT-DECOMMODITIZE: De-commoditize earnings to earn FMCG-style valuations
+stock_selection_strategies.STRAT-BANK-PICKS: How to pick great banks (UB Ch6-Ch7 lessons)
+
+## 4_financial_planning_framework
+
+## 5_stock_selection_checklist
+
+## 6_ibas_moat_framework
+
+## 7_mistakes_to_avoid
+
+## 8_red_flags_and_warnings
+
+## 9_valuation_rules
+rules.VAL-1: Cash flows, not earnings, determine value
+rules.VAL-2: Franchise longevity deserves a higher P/E
+rules.VAL-3: A great compounder can justify a very high entry P/E
+rules.VAL-4: Starting valuations do NOT determine long-term returns in India
+rules.VAL-5: Do NOT sell quality stocks on rich market valuations
+rules.VAL-6: Quality lags only in irrational cyclical melt-ups
+
+## 10_behavioral_rules
+rules.BEH-1: Minimize portfolio evaluation frequency
+rules.BEH-2: Stay invested through multiple cycles
+rules.BEH-3: Don't time entries and exits
+rules.BEH-4: Accept 2-3 losers in any 12-stock quality portfolio
+rules.BEH-5: Volatility is not risk for the long-horizon saver
+rules.BEH-6: Patience is systematic, not personality
+
+## 11_worked_examples
+examples.EX-01: Rs 1 lakh for 40 years at 15% - fee impact
+examples.EX-02: Direct vs regular plan over a career
+examples.EX-03: Asset allocation example (equity vs debt split)
+examples.EX-04: CCP 2000 - the first Coffee Can Portfolio
+examples.EX-05: Two-stock 50/50 compounding
+examples.EX-06: Churn cost on US$100 million
+examples.EX-07: Buy-and-hold vs annual rebalancing (6 decades tested)
+examples.EX-08: Valuation-driven selling fails (5 scenarios)
+examples.EX-09: Punchy P/E math for a great compounder
+examples.EX-10: DCF shows why cheap P/E can be a trap
+examples.EX-11: Inflation eats goals
+examples.EX-12: Real estate IRR destroyed by delays
+examples.EX-13: Renting vs the Sensex, and the US century
+examples.EX-14: Stress test: CCP vs Sensex in FY12
+examples.EX-15: Probability of gains vs holding period (Sensex, 1987-2017)
+examples.EX-16: Sensex return ranges by holding period (Jan 1991-Feb 2017)
+examples.EX-17: Small-cap discovery: Kewal Kiran vs Page
+examples.EX-18: Eicher Motors - small-cap payoff
+examples.EX-19: Company wealth creation (Re 1 at IPO/starting point)
+examples.EX-20: The 8 FAE companies as a group
+examples.EX-21: Bharti Airtel - growth without returns
+examples.EX-22: Page Industries - earnings drive the stock
+examples.EX-23: Rental yield check
+examples.EX-24: Marico's ROCE slide and recovery
+examples.EX-25: ITC - diversification without balance-sheet damage
+examples.EX-26: Asian Paints - refusing to escalate a failed bet
+examples.EX-27: Mr Talwar's required-return pruned to reality
+examples.EX-28: Bank capital math
+
+## 12_company_case_studies
+
+## 13_performance_evidence

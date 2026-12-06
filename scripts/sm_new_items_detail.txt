@@ -1,0 +1,93 @@
+### STRAT-BANK-PICKS: How to pick great banks (UB Ch6-Ch7 lessons)
+detail: ['High and rising CASA ratio (cheap deposits) is the core moat - HDFC Bank CASA 46% at FY2000 vs 17-20% for peers; 150-200 bps cost-of-funds advantage.', "Blue-chip lending with low yields beats high-yield lending: 'If you lent at higher rates, you clearly ran into big credit risk in an economic downturn.' HDFC Bank's FY2000 NIM was ~215 bps above ICICI Bank's DESPITE marginally lower lending yields.", 'Cap riskier mid-corporate exposure at 25% of the loan book (HDFC Bank reduced from 35% post-Times Bank to 25% by FY01).', 'Keep bond portfolio duration short (2-2.5 years vs industry ~4) - saved HDFC Bank from FY14 rate-hike losses.', 'Counter-cyclical capacity: keep growing retail loans when competitors retreat (FY09-15: 20% CAGR vs industry 13%).', 'ROE > 15% in every year for 15 years (both Axis and HDFC Bank achieved this) - consistency through management change proves institutional (
+
+### STRAT-GOLIATH-ATTACK: Buy strong franchises when a giant attacks them
+detail: Marico's P/E fell to 7x when HUL attacked with Nihar; Parachute regained share within 12 months and Marico later BOUGHT Nihar (Rs 220 crore, >80% share of perfumed coconut oil). Market panic over a goliath's attack on an entrenched franchise is a buying opportunity.
+
+### STRAT-PRICING-POWER-TEST: Test pricing power: does the firm hold price when input costs fall?
+detail: In 2006, when copra prices corrected, Marico did NOT cut Parachute's price; share held and EBITDA margin rose from 9% (FY05) to 13% (FY06). A brand that doesn't pass through input-cost declines has a genuine moat.
+
+### STRAT-DECOMMODITIZE: De-commoditize earnings to earn FMCG-style valuations
+detail: Marico (FY2000): pre-plan A&P spends, keep buffers, improve demand forecasting -> 55 consecutive quarters of profit growth FY2000-14, first Indian company to declare quarterly dividends. Commodity-style profit volatility earns cyclical valuations; smooth profits earn premium valuations.
+
+### STRAT-BUFFETT-CRITERIA: Warren Buffett's four buy criteria (quoted in CCI Ch2)
+detail: (a) A business we understand; (b) favourable long-term economics; (c) able and trustworthy management; (d) a sensible price tag. A truly great business must have an enduring 'moat'. 'When we own portions of outstanding businesses with outstanding managements, our favourite holding period is forever.' (1988 letter). Peter Lynch: selling winners and holding losers is 'cutting the flowers and watering the weeds'.
+
+### STRAT-AKASH-PRAKASH: Hold-quality philosophy (Akash Prakash, Amansa Capital)
+detail: Invest where you can trust the people running the company; trust is driven by capital allocation. Even more important than the buy decision is how long you let the position run - Morgan Stanley owned 14% of Infosys at its peak; the creditworthy part was holding it so long. Sell only at absurd valuations or when fundamentals/growth outlook change.
+
+### product_warnings
+{"name": "Avoid ULIPs", "detail": "Three components - insurance, investment, expenses - with decades-long tenors. Upfront commissions were 40-60% of the first-year premium; Indian investors lost over Rs 1.5 lakh crore (~US$23 billion) through lapsing (Halan, Sane & Thomas study). Mixing insurance and investment destroys the investable principal - 'like starting a run chase with four wickets down'.
+{"name": "Avoid hidden-fee structured products", "detail": "Investors are quoted only NET returns; the gross-vs-net difference is creamed by manufacturer and distributor."}
+{"name": "Don't chase best-performing funds", "detail": "Of 22 top-quartile funds (FY2007-09), only 36% stayed top-quartile over FY2010-13 and 45% fell to the bottom two quartiles; only 2-3 of 22 were consistent over FY2007-16. Performance is not guaranteed; expenses are."}
+{"name": "Beware distributor-driven mis-selling", "detail": "CY2013: funds paid distributors 5-8% upfront commissions on closed-ended equity funds (Rs 7,000 crore of sales). Post-2015 scrutiny pushed distributors into lightly regulated PMS/AIFs."}
+{"name": "Residential real estate is a trap", "detail": "India is the world's most expensive residential market relative to GDP per capita; unsold inventory would take ~11 years to clear (8-city average 46 quarters; NCR 58 quarters/14.5 years); transaction costs (stamp duty + registration) exceed 10%; LTCG 20%, STCG at marginal rate; illiquid ('finding a buyer can be impossible'); 78% correlation 
+{"name": "Real estate PE/debt funds failed", "detail": "PE funds (2005-06 vintage) mostly never returned money; rental-yield funds lacked exits; developer NCDs at 18-25% coupons defaulted - servicing costs destroyed project profitability."}
+{"name": "Gold is not a wealth builder", "detail": "Gold delivered only ~2% p.a. inflation-adjusted over 27 years (1990-2017); average Indian household holds 11% of assets in gold (77% in real estate, only 5% in financial assets - RBI Household Finance Committee, 2017)."}
+### stock_red_flags
+{"name": "Dodgy accounting / Zone of Darkness", "detail": "Bottom 30% of companies on Ambit's forensic accounting framework; accounting risk rises as market cap falls. Watch CFO/EBITDA, and all 11 forensic ratios."}
+{"name": "Unrelated diversification", "detail": "Jenson & Nicholson (paints leader) collapsed after diversifying into financial services, weighbridges, hotels; BOIL starved its best division (80% of sales, <10% of capital); Apollo Tyres' attempted US$2.5bn Cooper acquisition (2x its size, all debt, D/E would hit 3.8) knocked 31% off the stock in 3 days."}
+{"name": "Promoter/ownership churn and board capture", "detail": "Frequent changes of controlling shareholders disrupt execution; rubber-stamp boards of promoter cronies are a governance red flag (contrast Asian Paints/Marico boards: majority genuinely independent, involved in CEO hiring)."}
+{"name": "Serial acquisitions crushing ROCE", "detail": "Marico FY05-13: ROCE halved from ~50%/41% to 24%/17% and payout cut from 52% to 21% as acquisitions became 'an escape button for not growing the domestic portfolio'. Recovery playbook: pause M&A, digest, raise payout (ROCE 17%->29% FY13-15)."}
+{"name": "Bank red flags", "detail": "Mid-corporate lending concentration (Axis pre-2000: half the loan book; NPAs 6.3% FY99); corporate lending into slowdowns; DSA-sourced loans (ICICI's asset-quality problems); unhedged FX (Astral: 33% rupee depreciation wiped 40% of PBT in FY09, stock -84%); bond duration ~4 years (industry average) exposes the book to rate hikes."}
+{"name": "EPS growth without cash conversion", "detail": "Lux Industries: negative (-27%) cumulative CFO/EBITDA FY09-15 despite fast EPS growth - always check cash conversion."}
+{"name": "Channel stuffing", "detail": "Month-end pushing of stock to dealers hides demand weakness (Marico smoothed monthly sales from 10/28/62 to 27/32/41 across ten-day periods by stopping the practice)."}
+{"name": "Aspirational value loss", "detail": "Entry-level aspirational brands fade when brand recall fails to evolve: Titan watches (2005-12), Bata footwear (2000-10), VIP Frenchie (2005 onwards)."}
+{"name": "Multi-bagger overconfidence", "detail": "Sankaran Naren (ICICI Pru): after 30-baggers in 1989-94 (liberalization one-off), 'you'll get drunk and make a set of mistakes' - portfolio in very bad shape by 1996. One-time windfalls are not skill."}
+{"name": "Small-cap structural risks", "detail": "Single-product concentration; under-investment in systems (Air Deccan's IT collapse; TTK Prestige 1999-2003 near-bankruptcy); small-cap outperformance vanishes over 30-40 years (US Russell 2000 vs 1000: only +0.8% p.a. over 39 years; Asia-Pacific ex-Japan small-caps UNDERPERFORMED by 0.6% p.a. 1995-2017)."}
+{"name": "Politically connected promoters", "detail": "Ambit's Connected Companies Index (75 BSE500 companies) underperformed the BSE500 after the Oct 2010 CAG report."}
+
+### case studies (lessons only)
+## Asian Paints (UB Ch2)
+track: Re 1 (Jan 1991) -> Rs 299 (Apr 2016) = 25% CAGR vs Sensex 14%; largest paint company since 1967; no change in controlling shareholders in 70+ years; promoter families own 52.8%.
+  - Stable promoters + professional managers + genuinely independent board (7 of 14 directors independent, involved in CEO hiring) = durable execution.
+  - Distribution is the bedrock: 35,000 dealers, ~125 depots (Rs 100 crore revenue per depot vs next best ~Rs 40 crore), 5-10 orders/day per dealer with 3-4 deliveries/day.
+  - Technology as a weapon: first Indian mainframe buyer (1970s) used for demand forecasting, not payroll; colour computer (1979) cut tinting from 5-6 days to 4 hours.
+  - Counter-intuitive channel economics: pay dealers to pay you FASTER (3.5% performance discount, 5% cash discount) while MNCs offered 180-day credit at 18% cost of capital.
+
+## Berger Paints (UB Ch3)
+track: Re 1 (Apr 1994) -> Rs 212 (Apr 2016) = 28% CAGR vs Sensex 9% (31.5x outperformance); ROCE consistently 16-28% over 20 years; dividend payout 35-40%.
+  - Even the #2 can compound superbly by copying the leader's playbook: focus, tinting machines (400 of the industry's 1,200 by Sep 1999), brand spend (3% of sales FY05 -> 6.6% by FY15, highest in the industry).
+  - Professional CEOs with industry expertise; promoters hands-off ('If I bring in a CEO from the automotive industry, it will take them years to understand paints').
+  - Capital allocation only inside the core: 'whatever capital is available with us, we will use it for our paints business and not anywhere else.'
+  - Self-generated gross-margin expansion (+450 bps FY10-15 with no input tailwind) = operational quality, not luck.
+
+## Marico (UB Ch4)
+track: Re 1 (IPO May 1996) -> Rs 117 (Apr 2016) = 27% CAGR vs Sensex 10%; 55 consecutive quarters of profit growth FY2000-14; Parachute >55% share, Saffola 58% share of premium edible oils.
+  - Three focus factors for consumer compounders: (i) maintain brand leadership; (ii) extend winning brands; (iii) divest low-margin brands (Sweekar, SIL sold).
+  - Pricing power test: hold price when input costs fall (2006 copra correction -> EBITDA margin 9% -> 13%).
+  - Buy strong franchises when giants attack: Marico P/E fell to 7x during HUL's Nihar assault; Parachute regained share within 12 months; Marico then bought Nihar for Rs 220 crore.
+  - De-commoditize earnings for premium valuations (smooth A&P, buffers, demand forecasting).
+
+## Page Industries (UB Ch5)
+track: Re 1 (IPO Mar 2007) -> Rs 34 (Apr 2016) = 47% CAGR vs Sensex 8%; revenue 25x in 11 years (35% CAGR) to Rs 1,543 crore (FY15); ROCE 25% (FY08) -> 42% (FY15).
+  - Premiumize a generic category (innerwear) via an aspirational foreign brand.
+  - In-house manufacturing as moat: quality + 2-day delivery vs outsourced peers stuck in the economy segment; makes its own elastic.
+  - Labour model as competitive advantage: 88% women workforce, 12-13% attrition (vs up to 100% for competitors), max ~1,500 workers per factory (anti-unionization), 30-day training, GSD productivity benchmarking (60-65% of GSD at commissioning).
+  - No-discount pricing discipline: ~90% of retail sales at MRP; failed SKUs cleared at a flat 40% 'seconds' discount twice a year.
+
+## Axis Bank (UB Ch6)
+track: Re 1 (IPO Nov 1998) -> Rs 128 (Apr 2016) = 32% CAGR vs Sensex 13%; ROE > 15% in 15 of 15 years; EPS CAGR 26% with average ROE 18.8% under Shikha Sharma.
+  - Management quality re-rates banks instantly: the stock nearly TRIPLED in two months (Nov 1999-Feb 2000) on news of Nayak's appointment.
+  - NPA clean-up precedes re-rating: net NPAs 6.3% (FY99) -> 2.7% (FY02).
+  - CASA-led growth: CASA CAGR 61% (FY2000-09), CASA ratio 15% -> 44%; loan book CAGR 43%; profit CAGR 50%; average ROE 23%.
+  - Retail pivot with data-driven underwriting (100-member analytics team) replacing relationship lending.
+
+## HDFC Bank (UB Ch7)
+track: Re 1 (IPO Mar 1995) -> Rs 134 (Apr 2016) = 26% CAGR vs Sensex 10%; average ROE ~19% over 20 years; India's largest private bank; the only Indian bank in the world's top 50 (2016).
+  - Execution + risk aversion is the moat: high NIM AND low NPAs simultaneously (FY2000 NIM ~215 bps above ICICI with LOWER lending yields).
+  - Own the plumbing: centralized real-time core banking (first among Indian banks, mid-1990s), capital-market settlement lock-in (80% share by mid-2000s), cheques-at-par for free float.
+  - Mid-corporate cap of 25% of loans (cut from 35% post-Times Bank); bond duration 2-2.5 years vs industry ~4.
+  - Counter-cyclical retail growth (FY09-15: 20% CAGR vs industry 13%); 10-second pre-approved loans; 40% mobile-banking share vs 5% deposit share.
+
+## Astral Poly Technik (UB Ch8)
+track: Re 1 (Mar 2007) -> Rs 36 (~2015) = 56% CAGR, 18x the Sensex; sales CAGR 44% (FY05-15); ROCE 19% (FY07) -> 28% (FY14); market cap Rs 4,886 crore (2016) - the smallest company in the book.
+  - Turnarounds: underwrite the promoter's resilience and product focus, not the trough balance sheet (Astral stared at bankruptcy in 2001-03).
+  - Create the category, then scale pre-emptively (capacity tripled FY07-10, then 5x FY10-15) before deep-pocketed rivals harvest your pioneering work.
+  - Brand the influencer: plumbers trained at scale (10,000 during 2005-08) - the real decision-makers in the value chain.
+  - Spend the entire PAT on advertising in the early years (Rs 1.6 crore FY03, Rs 2.7 crore FY04; +125% in FY05) - counter-cyclical branding when competitors spend nothing.
+
+## ITC (UB Ch9 treatment)
+track: Cigarette market share 73% (FY07) -> 79% (FY15); ROCE > 15% every year for a decade despite diversifications.
+  - Diversification is acceptable ONLY when: the core moat is never compromised, the balance sheet is never stressed, and 50% of operating cash flow is returned as dividends.
+  - Contrast Apollo Tyres' attempted Cooper deal (2x size, all debt, D/E to 3.8, stock -31% in 3 days) - betting the balance sheet on unrelated forays is the anti-pattern.
